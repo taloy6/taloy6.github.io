@@ -3,120 +3,291 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Starry Physics</title>
+    <title>taloy6 · Embedded Vision</title>
     <style>
+        :root {
+            --bg: #0D1117;
+            --panel: #161B22;
+            --border: #30363D;
+            --green: #76B900;
+            --text: #C9D1D9;
+            --muted: #8B949E;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
-        canvas { display: block; }
+        html, body { height: 100%; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 48px 20px;
+        }
+
+        /* ===== 过场头像 ===== */
+        .avatar {
+            position: fixed;
+            top: 50%; left: 50%;
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--green);
+            box-shadow: 0 0 30px rgba(118,185,0,0.3);
+            transform: translate(-50%, -50%) scale(1.4);
+            opacity: 0;
+            z-index: 30;
+            transition:
+                top 1.2s cubic-bezier(0.22,1,0.36,1),
+                left 1.2s cubic-bezier(0.22,1,0.36,1),
+                width 1.2s cubic-bezier(0.22,1,0.36,1),
+                height 1.2s cubic-bezier(0.22,1,0.36,1),
+                transform 1.2s cubic-bezier(0.22,1,0.36,1),
+                opacity 0.5s ease;
+        }
+        .avatar.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+        .avatar.docked {
+            top: 24px; left: calc(100% - 80px);
+            width: 56px; height: 56px;
+            transform: translate(0,0) scale(1);
+            opacity: 1;
+        }
+        .avatar.gone { opacity: 0; pointer-events: none; }
+
+        .wrap { max-width: 820px; margin: 0 auto; }
+
+        .cmd { color: var(--green); font-size: 0.95rem; margin: 36px 0 12px; }
+        .cmd::before { content: "$ "; }
+        h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 10px; }
+        h1 .cursor { color: var(--green); }
+        .sub { color: var(--muted); margin-bottom: 8px; }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 16px;
+        }
+        .panel p { margin-bottom: 12px; }
+        .panel p:last-child { margin-bottom: 0; }
+        code {
+            background: #0D1117; border: 1px solid var(--border);
+            border-radius: 6px; padding: 2px 6px; color: var(--green); font-size: 0.85em;
+        }
+        .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .badges img { height: 28px; }
+
+        .links { margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; }
+        .links a {
+            color: var(--green); text-decoration: none;
+            border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .links a:hover { background: var(--panel); }
+        footer { margin-top: 48px; color: var(--muted); font-size: 0.8rem; }
+
+        .sidebar {
+            position: fixed;
+            top: 0; right: 0;
+            height: 100%;
+            width: min(260px, 85vw);
+            background: var(--panel);
+            border-left: 1px solid var(--border);
+            padding: 28px 22px;
+            z-index: 25;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+            overflow-y: auto;
+            text-align: center;
+        }
+        .sidebar.open { transform: translateX(0); }
+
+        .side-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 16px;
+            border: 2px solid var(--green);
+        }
+
+        .sidebar h3 { margin-bottom: 6px; }
+        .sidebar .tag { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+        .sidebar li a { color: var(--text); text-decoration: none; }
+        .sidebar li a:hover { color: var(--green); }
+
+
+        /* 折叠把手：头像消失前隐藏，之后淡入 */
+        .toggle {
+            position: fixed;
+            top: 24px; right: 0;
+            width: 32px; height: 56px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            color: var(--green);
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 35;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.4s ease, background 0.2s, visibility 0s linear 0.4s;
+        }
+        .toggle.ready {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transition-delay: 0s;
+        }
+        .toggle:hover { background: #1C2129; }
+        :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+        @media (max-width: 520px) {
+            body { padding: 32px 16px; }
+            .panel { padding: 18px; }
+            .cmd { overflow-wrap: anywhere; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
     </style>
 </head>
 <body>
-<canvas id="scene"></canvas>
+    <img class="avatar" id="avatar" src="./avatar.jpg" alt="" />
+
+    <aside class="sidebar" id="sidebar" aria-hidden="true" inert>
+        <img class="side-avatar" src="./avatar.jpg" alt="" />
+        <h3>taloy6</h3>
+        <div class="tag">Embedded Vision Engineer</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#stack">Tech Stack</a></li>
+            <li><a href="https://github.com/taloy6" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:1565541956@qq.com">Email</a></li>
+        </ul>
+    </aside>
+
+    <button class="toggle" id="toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">‹</button>
+
+    <main class="wrap">
+        <div class="sub" style="text-align: center; margin-top: 8px;">
+            Guilin Institute of Information Technology · Guilin, Guangxi, China · Available for Collaboration
+        </div>
+
+        <h1 style="text-align: center;">
+            <span id="typing"></span><span class="cursor">▌</span>
+        </h1>
+
+        <div class="cmd" id="about">cat about_me.yaml</div>
+        <section class="panel">
+            <p>I am an embedded vision engineer specializing in the design and implementation of real-time computer vision systems for resource-constrained platforms, focusing on the NVIDIA Jetson family of edge AI modules.</p>
+            <p>My methodology combines <strong>algorithmic rigor</strong> with <strong>systems-level engineering</strong>. Every design decision is justified by empirical measurement — latency budgets, memory bandwidth analysis, and power consumption profiles.</p>
+        </section>
+
+        <div class="cmd" id="stack">cat tech_stack.json</div>
+        <section class="panel">
+            <div class="badges">
+                <img src="https://img.shields.io/badge/C++-0D1117?style=for-the-badge&logo=cplusplus&logoColor=76B900&labelColor=0D1117" alt="C++" loading="lazy" decoding="async" />
+                <img src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=76B900&labelColor=0D1117" alt="Python" loading="lazy" decoding="async" />
+                <img src="https://img.shields.io/badge/CUDA-0D1117?style=for-the-badge&logo=nvidia&logoColor=76B900&labelColor=0D1117" alt="CUDA" loading="lazy" decoding="async" />
+                <img src="https://img.shields.io/badge/OpenCV-0D1117?style=for-the-badge&logo=opencv&logoColor=76B900&labelColor=0D1117" alt="OpenCV" loading="lazy" decoding="async" />
+                <img src="https://img.shields.io/badge/GStreamer-0D1117?style=for-the-badge&logo=gstreamer&logoColor=76B900&labelColor=0D1117" alt="GStreamer" loading="lazy" decoding="async" />
+                <img src="https://img.shields.io/badge/TensorRT-0D1117?style=for-the-badge&logo=nvidia&logoColor=76B900&labelColor=0D1117" alt="TensorRT" loading="lazy" decoding="async" />
+                <img src="https://img.shields.io/badge/Jetson-0D1117?style=for-the-badge&logo=nvidia&logoColor=76B900&labelColor=0D1117" alt="Jetson" loading="lazy" decoding="async" />
+                <img src="https://img.shields.io/badge/Docker-0D1117?style=for-the-badge&logo=docker&logoColor=76B900&labelColor=0D1117" alt="Docker" loading="lazy" decoding="async" />
+            </div>
+        </section>
+
+        <div class="links">
+            <a href="https://github.com/taloy6" target="_blank" rel="noopener">GitHub</a>
+            <a href="mailto:1565541956@qq.com">Email</a>
+        </div>
+
+        <footer>Guilin, Guangxi, China · Open to collaboration on embedded vision, GPU computing, and robotics.</footer>
+    </main>
 
 <script>
-const canvas = document.getElementById('scene');
-const ctx = canvas.getContext('2d');
+const avatar = document.getElementById('avatar');
+document.querySelectorAll('.avatar, .side-avatar').forEach((image) => {
+    image.addEventListener('error', () => {
+        image.style.background = 'linear-gradient(135deg,#0D1117,#161B22)';
+        image.removeAttribute('src');
+    }, { once: true });
+});
 
-let W, H;
-function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize', resize);
+const sidebar = document.getElementById('sidebar');
+const toggle = document.getElementById('toggle');
 
-// 星点颜色池（随机彩色）
-const COLORS = ['#ffffff', '#93c5fd', '#f0abfc', '#fde68a', '#67e8f9', '#c4b5fd', '#fbcfe8', '#a7f3d0'];
-
-const COUNT = 300;          // 星点数量
-const stars = [];
-
-class Star {
-    constructor() {
-        this.r = Math.random() * 1.8 + 0.8;            // 半径
-        this.x = Math.random() * W;
-        this.y = Math.random() * H;
-        // 随机方向 + 一定速度
-        const speed = Math.random() * 0.1 + 0.3;
-        const angle = Math.random() * Math.PI * 2;
-        this.vx = Math.cos(angle) * speed;
-        this.vy = Math.sin(angle) * speed;
-        this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
-    }
-
-    update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        // 撞墙反弹
-        if (this.x - this.r <= 0)      { this.x = this.r;      this.vx = Math.abs(this.vx); }
-        if (this.x + this.r >= W)      { this.x = W - this.r;   this.vx = -Math.abs(this.vx); }
-        if (this.y - this.r <= 0)      { this.y = this.r;      this.vy = Math.abs(this.vy); }
-        if (this.y + this.r >= H)      { this.y = H - this.r;   this.vy = -Math.abs(this.vy); }
-    }
-
-    draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.shadowBlur = this.r * 3;
-        ctx.shadowColor = this.color;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-    }
+function setSidebarOpen(isOpen) {
+    sidebar.classList.toggle('open', isOpen);
+    sidebar.inert = !isOpen;
+    sidebar.setAttribute('aria-hidden', String(!isOpen));
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    toggle.textContent = isOpen ? '›' : '‹';
 }
 
-// 粒子间弹性碰撞（等质量二维圆碰撞）
-function collide(a, b) {
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const dist = Math.hypot(dx, dy);
-    const minDist = a.r + b.r;
-    if (dist === 0 || dist >= minDist) return;
-
-    // 碰撞法线
-    const nx = dx / dist;
-    const ny = dy / dist;
-
-    // 分离重叠部分
-    const overlap = minDist - dist;
-    a.x -= nx * overlap / 2;
-    a.y -= ny * overlap / 2;
-    b.x += nx * overlap / 2;
-    b.y += ny * overlap / 2;
-
-    // 相对速度在法线上的分量
-    const dvx = b.vx - a.vx;
-    const dvy = b.vy - a.vy;
-    const vn = dvx * nx + dvy * ny;
-    if (vn > 0) return;
-
-    // 弹性碰撞冲量（等质量，系数 1）
-    const impulse = -(1 + 1) * vn / 2;
-    a.vx -= impulse * nx;
-    a.vy -= impulse * ny;
-    b.vx += impulse * nx;
-    b.vy += impulse * ny;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (prefersReducedMotion) {
+    avatar.classList.add('gone');
+    toggle.classList.add('ready');
+} else {
+    requestAnimationFrame(() => avatar.classList.add('show'));
+    setTimeout(() => avatar.classList.add('docked'), 1200);
+    setTimeout(() => {
+        avatar.classList.add('gone');
+        toggle.classList.add('ready');
+    }, 2600);
 }
 
-for (let i = 0; i < COUNT; i++) stars.push(new Star());
+toggle.addEventListener('click', () => {
+    setSidebarOpen(toggle.getAttribute('aria-expanded') !== 'true');
+});
 
-function loop() {
-    ctx.clearRect(0, 0, W, H);
-
-    for (const s of stars) s.update();
-
-    // 两两碰撞检测
-    for (let i = 0; i < stars.length; i++) {
-        for (let j = i + 1; j < stars.length; j++) {
-            collide(stars[i], stars[j]);
-        }
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setSidebarOpen(false);
+        toggle.focus();
     }
+});
 
-    for (const s of stars) s.draw();
-    requestAnimationFrame(loop);
+const lines = [
+    'Embedded Vision Engineer',
+    'Real-Time AI on Edge Devices',
+    'CUDA | OpenCV | GStreamer',
+    'NVIDIA Jetson Specialist'
+];
+const typingEl = document.getElementById('typing');
+let lineIdx = 0, charIdx = 0, deleting = false;
+function type() {
+    const line = lines[lineIdx];
+    if (!deleting) {
+        typingEl.textContent = line.slice(0, ++charIdx);
+        if (charIdx === line.length) { deleting = true; setTimeout(type, 1200); return; }
+        setTimeout(type, 70);
+    } else {
+        typingEl.textContent = line.slice(0, --charIdx);
+        if (charIdx === 0) { deleting = false; lineIdx = (lineIdx + 1) % lines.length; }
+        setTimeout(type, 40);
+    }
 }
-loop();
+if (prefersReducedMotion) {
+    typingEl.textContent = lines[0];
+} else {
+    type();
+}
 </script>
 </body>
 </html>
