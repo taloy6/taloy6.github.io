@@ -12,7 +12,7 @@
 .
 ├── backend               # 预留：以后部署到Azure的后端（现在是空文件夹）
 ├── CNAME                # GitHub Pages域名配置
-├── frontend
+├── docs
 │   ├── css              # 样式文件
 │   ├── index.html        # 博客首页
 │   ├── js               # 交互脚本
