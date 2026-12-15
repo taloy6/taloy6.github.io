@@ -1,0 +1,30 @@
+---
+//Astro脚本区域
+//两个横线包裹，是Astro组件的前端脚本区
+//这块代码只在开发/构建阶段执行，最终不会打包到浏览器
+//这里是空的，代表没有定义变量，导入组件，读取数据等逻辑
+---
+
+<!-- 下面是最终输出到浏览器的HTML部分-->
+<html lang="en">
+	<head>
+		<!-- 网页字符编码，固定UTF-8格式，支持中文，各种符号 -->
+		<meta charset="utf-8" />
+
+		<!-- 优先加载SVG格式图标，矢量图，缩放不失真 -->
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<!-- 备用ico图，兼容老浏览器 -->
+		<link rel="icon" href="/favicon.ico" />
+
+		<!-- 视口设置，适配手机，禁止默认缩放 -->
+		<meta name="viewport" content="width=device-width" />
+
+		<!-- generator元标签：标记这个网站时用Astor生成的，纯标识，不影响功能 -->
+		<!-- {Astro.generator}是Astro内置变量，会在构建时替换成版本字符串，例如“Astro 0.1.0” -->
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro</title>
+	</head>
+	<body>
+		<h1>Astro</h1>s
+	</body>
+</html>

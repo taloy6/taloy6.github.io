@@ -1,0 +1,6 @@
+//--tsconfig.json是TypeScript的配置文件，告诉TS/编辑器怎么解析，检查项目里的TS代码.
+{
+  "extends": "astro/tsconfigs/strict",                //集成astro的严格配置，开启强类型检查
+  "include": [".astro/types.d.ts", "**/*"],           //指定要包含的文件，**/*表示所有文件
+  "exclude": ["dist"]                                 //排除哪些目录，不做类检查，dist是编译输出的静态产物，不需要参与类型校验
+}
