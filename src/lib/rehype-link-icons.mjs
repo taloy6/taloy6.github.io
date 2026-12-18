@@ -25,6 +25,7 @@ const SITES = [
   [/(^|\.)douban\.com$/i, "豆", "sans"],
   [/(^|\.)substack\.com$/i, "SS", "mono"],
   [/(^|\.)gwern\.net$/i, "G", "serif"],
+  [/(^|\.)wikipedia\.org$/i, "W", "serif"],
   [/(^|\.)archive\.org$/i, "A", "mono"],
   [/(^|\.)doi\.org$/i, "DOI", "mono"],
 ];
