@@ -1,0 +1,53 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+
+type Node = { text: string; slug: string; children: Node[] };
+
+const tree: Node[] = [];
+
+for (const heading of headings) {
+  if (heading.depth !== 2 && heading.depth !== 3) continue;
+  const node: Node = { text: heading.text, slug: heading.slug, children: [] };
+  if (heading.depth === 2 || tree.length === 0) {
+    tree.push(node);
+  } else {
+    tree[tree.length - 1].children.push(node);
+  }
+}
+
+const show = tree.length >= 1;
+---
+
+{
+  show && (
+    <nav id="TOC" class="TOC" aria-label="Table of contents">
+      <div class="toc-title">Contents</div>
+      <ol>
+        {tree.map((node) => (
+          <li>
+            <a href={`#${node.slug}`}>{node.text}</a>
+            {node.children.length > 0 && (
+              <ol>
+                {node.children.map((child) => (
+                  <li>
+                    <a href={`#${child.slug}`}>{child.text}</a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

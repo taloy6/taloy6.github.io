@@ -1,0 +1,30 @@
+---
+import { NAV } from "../lib/site";
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === "/"
+    ? path === "/" || path.startsWith("/note")
+    : path.startsWith(href);
+---
+
+<nav id="navbar" aria-label="Site">
+  <a class="logo" href="/" rel="home" title="Home">
+    <img src="/favicon.svg" alt="" width="24" height="24" />
+  </a>
+  <div class="navbar-links">
+    {
+      NAV.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isCurrent(item.href) ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <a href="https://github.com/taloy6" target="_blank" rel="noopener noreferrer">
+      GitHub
+    </a>
+  </div>
+</nav>

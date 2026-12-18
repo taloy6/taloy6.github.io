@@ -1,0 +1,121 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import Toc from "../components/Toc.astro";
+import {
+  SITE,
+  formatDate,
+  firstHeading,
+  readingStats,
+  slugifyTag,
+  stripMarkdown,
+} from "../lib/site";
+
+interface Props {
+  entry: CollectionEntry<"notes">;
+  headings: { depth: number; slug: string; text: string }[];
+  prev?: CollectionEntry<"notes">;
+  next?: CollectionEntry<"notes">;
+}
+
+const { entry, headings, prev, next } = Astro.props;
+
+const body = typeof entry.body === "string" ? entry.body : "";
+const title =
+  entry.data.title ?? firstHeading(body) ?? `Note ${entry.id}`;
+const description =
+  entry.data.description ?? stripMarkdown(body).replace(/\s+/g, " ").trim().slice(0, 180);
+const stats = readingStats(stripMarkdown(body));
+const date = entry.data.date;
+const updated = entry.data.updated;
+const tags = entry.data.tags ?? [];
+
+// A note with no h2/h3 headings has no table of contents, so the body must
+// span the full column instead of being pushed into the narrow TOC track.
+const hasToc = headings.some((heading) => heading.depth === 2 || heading.depth === 3);
+
+const previous = prev
+  ? { title: prev.data.title ?? firstHeading(prev.body) ?? prev.id, id: prev.id }
+  : undefined;
+const following = next
+  ? { title: next.data.title ?? firstHeading(next.body) ?? next.id, id: next.id }
+  : undefined;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  bodyClass="page-note dropcaps"
+  ogType="article"
+>
+  <header>
+    <h1>{title}</h1>
+    {entry.data.subtitle && <p class="page-subtitle">{entry.data.subtitle}</p>}
+  </header>
+
+  <div id="page-metadata" class="markdownBody">
+    {
+      tags.length > 0 && (
+        <div class="link-tags">
+          <p>
+            {tags.map((tag, index) => (
+              <>
+                {index > 0 && ", "}
+                <a href={`/tag/${slugifyTag(tag)}/`} rel="tag">
+                  {tag}
+                </a>
+              </>
+            ))}
+          </p>
+        </div>
+      )
+    }
+
+    {
+      entry.data.description && (
+        <div class="page-description">
+          <p>{entry.data.description}</p>
+        </div>
+      )
+    }
+
+    <div class="page-metadata-fields">
+      <span class="page-author">{SITE.author}</span>
+      {date && <span class="page-date">{formatDate(date)}</span>}
+      {updated && <span class="page-updated">updated {formatDate(updated)}</span>}
+      <span class="page-words">{stats.words} words</span>
+      <span class="page-reading-time">{stats.minutes} min</span>
+    </div>
+  </div>
+
+  <div class:list={["page-body", !hasToc && "page-body--single"]}>
+    {hasToc && <Toc headings={headings} />}
+
+    <div id="markdownBody" class="markdownBody">
+      <slot />
+    </div>
+  </div>
+
+  {
+    (previous || following) && (
+      <nav class="post-nav" aria-label="Note navigation">
+        {previous ? (
+          <a href={`/note/${previous.id}/`}>
+            <span class="post-nav-label">Previous</span>
+            {previous.title}
+          </a>
+        ) : (
+          <span />
+        )}
+        {following ? (
+          <a class="next" href={`/note/${following.id}/`}>
+            <span class="post-nav-label">Next</span>
+            {following.title}
+          </a>
+        ) : (
+          <span />
+        )}
+      </nav>
+    )
+  }
+</BaseLayout>

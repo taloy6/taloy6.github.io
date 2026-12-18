@@ -1,0 +1,17 @@
+---
+// Floating theme switcher, bottom-left, mirroring Gwern.net's toggle bar.
+// The three states are: auto (follow the OS), light, dark. The choice is
+// written to localStorage and applied by the inline script in BaseLayout.
+---
+
+<div id="gw-toolbar" role="group" aria-label="Appearance">
+  <button type="button" data-theme-choice="auto" aria-pressed="false" title="Follow system">
+    Auto
+  </button>
+  <button type="button" data-theme-choice="light" aria-pressed="false" title="Light">
+    ☀
+  </button>
+  <button type="button" data-theme-choice="dark" aria-pressed="false" title="Dark">
+    ☾
+  </button>
+</div>
