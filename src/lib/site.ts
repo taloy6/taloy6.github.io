@@ -4,7 +4,7 @@ export const SITE = {
   author: "袁思鹏",
   description:
     "袁思鹏的笔记：嵌入式视觉、边缘 AI、图形渲染，以及关于写作与阅读的零散想法。",
-  url: "https://taloy6.github.io",
+  url: "https://yspblog.me",
   github: "https://github.com/taloy6/taloy6.github.io",
   locale: "zh-CN",
 };

@@ -9,7 +9,7 @@ import rehypeStripLeadingH1 from "./src/lib/rehype-strip-h1.mjs";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://taloy6.github.io",
+  site: "https://yspblog.me",
   trailingSlash: "always",
   markdown: {
     // Astro 7 ships its own Markdown processor by default; the Gwern-style
