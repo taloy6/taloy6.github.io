@@ -1,0 +1,830 @@
+/* Article blocks: quotations, code, tables, admonitions, margin notes, link
+   marks, hover popups, the theme toolbar, listing pages, and the responsive /
+   print refinements. Loaded after gwern.css. */
+
+/* --------------------------------------------------------------------------
+   1. Quotes, code, tables, rules, figures
+   -------------------------------------------------------------------------- */
+
+#markdownBody blockquote {
+  margin: 1em 0 1em 1.25em;
+  padding: 0.7em 1em;
+  border-left: 3px solid var(--GW-blockquote-border-color-level-one);
+  background-color: var(--GW-blockquote-background-color-level-one);
+  font-size: 0.95em;
+  text-align: left;
+  hyphens: none;
+}
+
+#markdownBody blockquote p {
+  text-indent: 0;
+}
+
+#markdownBody blockquote blockquote {
+  margin-left: 0.75em;
+  border-left-color: var(--GW-blockquote-border-color-level-two);
+  background-color: var(--GW-blockquote-background-color-level-two);
+}
+
+#markdownBody code {
+  font-family: var(--GW-monospaced-font-stack);
+  font-size: 0.8em;
+  padding: 0.04em 0.22em;
+  border: 1px solid var(--GW-code-element-border-color);
+  background-color: var(--GW-code-element-background-color);
+  overflow-wrap: break-word;
+}
+
+#markdownBody pre {
+  margin: 1em 0;
+  padding: 0;
+  border: 1px solid var(--GW-pre-element-border-color);
+  background-color: var(--GW-pre-element-background-color);
+  overflow: auto;
+  max-height: calc(100vh - 8rem);
+  font-size: 0.8em;
+  line-height: 1.45;
+  text-align: left;
+  hyphens: none;
+  tab-size: 2;
+}
+
+#markdownBody pre code {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  border: none;
+  background-color: transparent;
+  font-size: 1em;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+#markdownBody pre.astro-code,
+#markdownBody pre.astro-code code {
+  background-color: var(--GW-pre-element-background-color) !important;
+}
+
+:root[data-theme="dark"] #markdownBody .astro-code,
+:root[data-theme="dark"] #markdownBody .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+#markdownBody table {
+  border-collapse: collapse;
+  margin: 1.1em 0;
+  width: 100%;
+  font-size: 0.9em;
+  line-height: 1.35;
+  text-align: left;
+  hyphens: none;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  overflow-x: auto;
+}
+
+#markdownBody table th,
+#markdownBody table td {
+  padding: 7px 10px;
+  vertical-align: top;
+  text-align: left;
+}
+
+#markdownBody table th {
+  font-weight: 700;
+  border-bottom: 1px solid var(--GW-table-row-horizontal-border-color);
+  white-space: nowrap;
+}
+
+#markdownBody table tbody tr:hover td {
+  background-color: var(--GW-table-row-hover-background-color);
+}
+
+#markdownBody table caption {
+  caption-side: bottom;
+  font-size: 0.8em;
+  color: var(--GW-muted-color);
+  padding-top: 0.4em;
+}
+
+#markdownBody hr {
+  border: 0;
+  margin: 2.2em 0;
+  text-align: center;
+  overflow: visible;
+  height: 1em;
+}
+
+#markdownBody hr::before {
+  content: "❧";
+  font-size: 1.15em;
+  color: var(--GW-muted-color);
+  opacity: 0.6;
+}
+
+#markdownBody figure {
+  margin: 1.2em 0;
+  text-align: center;
+}
+
+#markdownBody figure img {
+  outline: 1px solid var(--GW-figure-outline-color);
+}
+
+#markdownBody figcaption {
+  margin-top: 0.55em;
+  font-size: 0.82em;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--GW-body-text-color);
+  opacity: 0.85;
+}
+
+#markdownBody figcaption p:first-of-type {
+  margin-top: 0;
+}
+
+/* Abstract / epigraph blocks, usable from Markdown as raw HTML. */
+#markdownBody .abstract {
+  border-left: 3px solid var(--GW-abstract-border-color);
+  padding: 0.1em 0 0.1em 1em;
+  margin: 1.4em 0;
+  font-size: 0.95em;
+  font-style: italic;
+}
+
+#markdownBody .epigraph {
+  margin: 1.5em 2.5em;
+  text-align: right;
+  font-style: italic;
+  font-size: 0.95em;
+}
+
+#markdownBody .epigraph::before {
+  content: "“";
+  float: left;
+  margin-left: -0.6em;
+  font-size: 2.4em;
+  line-height: 1;
+  color: #808080;
+}
+
+/* --------------------------------------------------------------------------
+   2. Admonitions (GitHub-style > [!NOTE] alerts)
+   -------------------------------------------------------------------------- */
+
+#markdownBody .admonition {
+  position: relative;
+  margin: 1.2em 0;
+  padding: 0.7em 1em 0.75em;
+  border-left: 3px solid var(--admonition-border, #7a95ad);
+  background-color: var(--admonition-background, #f4f7fa);
+  font-size: 0.95em;
+  text-align: left;
+  hyphens: none;
+}
+
+#markdownBody .admonition p {
+  text-indent: 0;
+}
+
+#markdownBody .admonition > .admonition-title {
+  font-weight: 700;
+  margin-bottom: 0.25em;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.02em;
+}
+
+#markdownBody .admonition > .admonition-title p {
+  margin: 0;
+}
+
+#markdownBody .admonition.note {
+  --admonition-border: var(--GW-admonition-note-left-border-color);
+  --admonition-background: var(--GW-admonition-note-background-color);
+}
+
+#markdownBody .admonition.tip {
+  --admonition-border: var(--GW-admonition-tip-left-border-color);
+  --admonition-background: var(--GW-admonition-tip-background-color);
+}
+
+#markdownBody .admonition.warning {
+  --admonition-border: var(--GW-admonition-warning-left-border-color);
+  --admonition-background: var(--GW-admonition-warning-background-color);
+}
+
+#markdownBody .admonition.error {
+  --admonition-border: var(--GW-admonition-error-left-border-color);
+  --admonition-background: var(--GW-admonition-error-background-color);
+}
+
+/* --------------------------------------------------------------------------
+   3. Footnotes & sidenotes
+   -------------------------------------------------------------------------- */
+
+#markdownBody sup {
+  line-height: 0;
+}
+
+#markdownBody a.footnote-ref {
+  text-decoration: none;
+  border-bottom: 1px dotted var(--link-underline-color);
+  padding: 0 0.1em;
+}
+
+#markdownBody a.footnote-ref:hover {
+  background-color: var(--GW-TOC-link-hover-background-color);
+}
+
+/* Paragraph wrapper that carries margin notes (Gwern calls these .graf). */
+#markdownBody .graf {
+  position: relative;
+}
+
+#markdownBody .graf > p {
+  margin: 0;
+}
+
+/* Number badge shown in the margin. */
+.sidenote-number {
+  font-family: var(--GW-sans-serif-font-stack);
+  font-size: 0.72em;
+  color: var(--GW-TOC-number-color);
+  margin-right: 0.35em;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.sidenote {
+  font-size: 0.82em;
+  line-height: 1.45;
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+  color: var(--GW-body-text-color);
+  opacity: 0.85;
+}
+
+.sidenote p {
+  margin: 0;
+  text-indent: 0;
+}
+
+/* The number sits inline with the first paragraph, as on Gwern.net. */
+.sidenote > p:first-of-type {
+  display: inline;
+}
+
+.sidenote p + p {
+  margin-top: 0.4em;
+}
+
+.sidenote a {
+  overflow-wrap: break-word;
+}
+
+/* Narrow screens: notes sit inline, as compact indented asides. */
+@media all and (max-width: 1479px) {
+  .sidenote {
+    display: block;
+    margin: 0.45em 0 0.2em;
+    padding: 0.1em 0 0.1em 0.85em;
+    border-left: 2px solid var(--GW-sidenote-border-color);
+  }
+  .sidenote:hover {
+    opacity: 1;
+  }
+}
+
+/* Wide screens: pop into the right margin, aligned with the reference, and
+   stacked so that neighbouring notes never collide. */
+@media all and (min-width: 1480px) {
+  #markdownBody .graf.has-sidenote {
+    position: relative;
+  }
+
+  .sidenote {
+    position: absolute;
+    left: calc(100% + 1.5rem);
+    top: var(--sidenote-top, 0px);
+    width: clamp(180px, calc(50vw - 500px), var(--GW-sidenotes-max-width));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    z-index: 1;
+    transition: opacity 0.15s ease-out;
+  }
+
+  .sidenote:hover,
+  .sidenote:target {
+    opacity: 1;
+    z-index: 3;
+  }
+}
+
+/* Bottom footnote list (only for notes that could not be lifted into the
+   margin, e.g. a reference inside a bare list item). */
+#markdownBody .footnotes {
+  margin-top: 2.5em;
+  padding-top: 0.75em;
+  border-top: 1px solid var(--GW-rule-color);
+  font-size: 0.85em;
+  text-align: left;
+  hyphens: none;
+}
+
+#markdownBody .footnotes h2 {
+  display: none;
+}
+
+#markdownBody .footnotes ol {
+  padding-left: 1.4em;
+}
+
+#markdownBody .footnotes li {
+  margin: 0.3em 0;
+}
+
+#markdownBody .footnotes li:target {
+  background-color: var(--GW-TOC-background-color);
+  box-shadow: 0 0 0 4px var(--GW-TOC-background-color);
+}
+
+#markdownBody .footnotes a[data-footnote-backref] {
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Link annotation icons
+   -------------------------------------------------------------------------- */
+
+#markdownBody a[data-link-icon]::after {
+  content: attr(data-link-icon);
+  font-family: var(--GW-monospaced-font-stack);
+  font-size: 0.62em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: 0.55em;
+  margin-left: 0.18em;
+  opacity: 0.5;
+  letter-spacing: 0;
+  text-decoration: none;
+  display: inline-block;
+}
+
+#markdownBody a[data-link-icon]:hover::after {
+  opacity: 0.95;
+}
+
+#markdownBody a[data-link-icon-type="serif"]::after {
+  font-family: var(--GW-serif-font-stack);
+  font-size: 0.72em;
+  vertical-align: 0.42em;
+}
+
+#markdownBody a[data-link-icon-type="sans"]::after {
+  font-family: var(--GW-sans-serif-font-stack);
+  font-size: 0.66em;
+  vertical-align: 0.5em;
+}
+
+/* Links to other notes get the dotted "annotated" underline Gwern uses for
+   links that carry a popup preview. */
+#markdownBody a[data-popup] {
+  text-decoration: none;
+  background-image: linear-gradient(
+    to right,
+    var(--link-underline-color) 50%,
+    transparent 50%
+  );
+  background-size: 2px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 calc(100% - 0.02em);
+  padding-bottom: 0.04em;
+}
+
+#markdownBody a[data-popup]:hover {
+  background-image: linear-gradient(
+    to right,
+    var(--link-underline-hover-color) 50%,
+    transparent 50%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   5. Hover popup (link preview)
+   -------------------------------------------------------------------------- */
+
+#gw-popup {
+  position: absolute;
+  z-index: 40;
+  max-width: 26rem;
+  background-color: var(--GW-body-background-color);
+  border: 1px solid var(--GW-TOC-border-color);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  font-family: var(--GW-serif-font-stack);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.12s ease-out, transform 0.12s ease-out;
+  pointer-events: none;
+}
+
+#gw-popup.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#gw-popup .popup-title-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.35em 0.6em;
+  border-bottom: 1px solid var(--GW-TOC-border-color);
+  background-color: var(--GW-TOC-background-color);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 3px,
+    rgba(0, 0, 0, 0.03) 3px 6px
+  );
+  font-size: 0.8em;
+  color: var(--GW-muted-color);
+}
+
+#gw-popup .popup-title {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.02em;
+  color: var(--GW-body-text-color);
+}
+
+#gw-popup .popup-body {
+  padding: 0.55em 0.7em 0.65em;
+  color: var(--GW-body-text-color);
+  opacity: 0.9;
+}
+
+#gw-popup .popup-body p {
+  margin: 0;
+}
+
+@media (hover: none) {
+  #gw-popup {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Floating toolbar (theme switch)
+   -------------------------------------------------------------------------- */
+
+#gw-toolbar {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 30;
+  display: flex;
+  gap: 1px;
+  padding: 2px;
+  background-color: var(--GW-toolbar-background-color);
+  border: 1px solid var(--GW-toolbar-border-color);
+  backdrop-filter: blur(4px);
+  font-family: var(--GW-sans-serif-font-stack);
+}
+
+#gw-toolbar button {
+  appearance: none;
+  min-width: 2em;
+  padding: 0.2em 0.35em;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--GW-muted-color);
+  font-family: inherit;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+#gw-toolbar button:hover {
+  border-color: var(--GW-toolbar-border-color);
+  color: var(--GW-body-text-color);
+}
+
+#gw-toolbar button[aria-pressed="true"] {
+  border-color: currentColor;
+  color: var(--GW-body-text-color);
+}
+
+#gw-toolbar a {
+  display: flex;
+  align-items: center;
+  padding: 0 0.4em;
+  border: 1px solid transparent;
+  color: var(--GW-muted-color);
+  text-decoration: none;
+  font-size: 0.75rem;
+}
+
+#gw-toolbar a:hover {
+  border-color: var(--GW-toolbar-border-color);
+  color: var(--GW-body-text-color);
+}
+
+/* --------------------------------------------------------------------------
+   7. Index page lists
+   -------------------------------------------------------------------------- */
+
+#markdownBody section.level1 {
+  margin-top: 2em;
+}
+
+#markdownBody section.level1 > h1 {
+  margin-top: 0;
+}
+
+#markdownBody .note-list {
+  list-style: none;
+  margin: 0.6em 0 0;
+  padding: 0;
+}
+
+#markdownBody .note-list > li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  padding: 0.12em 0;
+  text-indent: 0;
+}
+
+#markdownBody .note-list > li::before {
+  content: none;
+}
+
+#markdownBody .note-list .note-title {
+  flex: 1 1 auto;
+  text-indent: 0;
+}
+
+#markdownBody .note-list .note-meta {
+  flex: 0 0 auto;
+  font-family: var(--GW-monospaced-font-stack);
+  font-size: 0.68em;
+  color: var(--GW-muted-color);
+  white-space: nowrap;
+}
+
+#markdownBody .note-list a {
+  text-decoration: none;
+  background-image: linear-gradient(
+    to right,
+    var(--link-underline-color) 50%,
+    transparent 50%
+  );
+  background-size: 2px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 calc(100% - 0.02em);
+}
+
+#markdownBody .note-list a:hover {
+  background-image: linear-gradient(
+    to right,
+    var(--link-underline-hover-color) 50%,
+    transparent 50%
+  );
+}
+
+/* Tag index: one tag per line with its note count set small and grey. */
+#markdownBody .tag-list {
+  list-style: none;
+  margin: 0.6em 0 0;
+  padding: 0;
+}
+
+#markdownBody .tag-list > li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  padding: 0.18em 0;
+  text-indent: 0;
+}
+
+#markdownBody .tag-list > li::before {
+  content: "·";
+  color: var(--GW-muted-color);
+}
+
+#markdownBody .tag-list .tag-count {
+  font-family: var(--GW-sans-serif-font-stack);
+  font-size: 0.7em;
+  color: var(--GW-TOC-number-color);
+}
+
+/* Drop cap on the opening paragraph of a note. */
+.dropcaps #markdownBody > p:first-child::first-letter,
+.dropcaps #markdownBody > .graf:first-child > p::first-letter {
+  float: left;
+  font-size: 3.15em;
+  line-height: 0.82;
+  padding: 0.06em 0.09em 0 0;
+  font-weight: 600;
+}
+
+/* Small screens: the drop cap eats too much of a narrow measure. */
+@media all and (max-width: 700px) {
+  .dropcaps #markdownBody > p:first-child::first-letter,
+  .dropcaps #markdownBody > .graf:first-child > p::first-letter {
+    float: none;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    padding: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer
+   -------------------------------------------------------------------------- */
+
+#navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 3rem 0 1.25rem;
+  color: var(--GW-muted-color);
+  font-size: 0.9rem;
+}
+
+#navigation::before,
+#navigation::after {
+  content: "";
+  flex: 1 1 auto;
+  border-top: 1px solid var(--GW-rule-color);
+}
+
+#navigation a {
+  color: var(--GW-muted-color);
+  text-decoration: none;
+  border: 1px solid transparent;
+  padding: 0 0.3em;
+}
+
+#navigation a:hover {
+  border-color: currentColor;
+  color: var(--GW-body-text-color);
+}
+
+#footer {
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--GW-muted-color);
+}
+
+#footer p {
+  margin: 0.25em 0;
+  text-indent: 0;
+}
+
+#footer a {
+  color: var(--GW-muted-color);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--link-underline-color);
+}
+
+#footer a:hover {
+  color: var(--GW-body-text-color);
+}
+
+#footer .footer-ornament {
+  font-size: 1.1rem;
+  opacity: 0.7;
+  margin-bottom: 0.4em;
+}
+
+/* Post navigation (previous / next note). */
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--GW-rule-color);
+  font-size: 0.85rem;
+  font-family: var(--GW-sans-serif-font-stack);
+}
+
+.post-nav a {
+  color: var(--GW-body-link-color);
+  text-decoration: none;
+  max-width: 48%;
+}
+
+.post-nav a:hover {
+  color: var(--GW-body-link-hover-color);
+}
+
+.post-nav .post-nav-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--GW-muted-color);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.post-nav .next {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive refinements
+   -------------------------------------------------------------------------- */
+
+@media all and (max-width: 900px) {
+  #markdownBody {
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+}
+
+@media all and (max-width: 649px) {
+  #markdownBody h2 {
+    font-size: 1.25em;
+  }
+  #markdownBody h1 {
+    font-size: 1.6em;
+  }
+  #markdownBody blockquote {
+    margin-left: 0.25em;
+  }
+  #TOC {
+    font-size: 0.75rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Print
+   -------------------------------------------------------------------------- */
+
+@media print {
+  :root {
+    --GW-body-background-color: #fff;
+    --GW-body-text-color: #000;
+    --GW-body-link-color: #000;
+  }
+
+  #navbar,
+  #gw-toolbar,
+  #gw-popup,
+  #skip-to-content-link,
+  #navigation,
+  .post-nav {
+    display: none !important;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  #TOC {
+    float: none;
+    max-width: none;
+  }
+
+  .page-body {
+    display: block;
+  }
+
+  #markdownBody {
+    font-size: 11pt;
+  }
+
+  .sidenote {
+    position: static !important;
+    display: block;
+    width: auto !important;
+    font-size: 0.9em;
+    border-left: 2px solid #ccc;
+    padding-left: 0.8em;
+    margin: 0.4em 0;
+    opacity: 1;
+  }
+
+  #markdownBody a {
+    text-decoration: none;
+  }
+
+  #markdownBody pre {
+    max-height: none;
+  }
+}
