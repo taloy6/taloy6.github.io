@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { noteTitle, slugifyTag, sortNotes } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes");
+  const tags = new Map<string, string>();
+
+  for (const note of notes) {
+    for (const tag of note.data.tags ?? []) {
+      tags.set(slugifyTag(tag), tag);
+    }
+  }
+
+  return [...tags.entries()].map(([slug, tag]) => ({
+    params: { tag: slug },
+    props: { tag },
+  }));
+}
+
+const { tag } = Astro.props;
+const notes = sortNotes(await getCollection("notes")).filter((note) =>
+  (note.data.tags ?? []).some((value) => slugifyTag(value) === slugifyTag(tag)),
+);
+---
+
+<BaseLayout title={`Tag: ${tag}`} description={`所有标记为 ${tag} 的笔记。`}>
+  <header>
+    <h1>{tag}</h1>
+    <p class="page-subtitle">Tag · {notes.length} {notes.length === 1 ? "note" : "notes"}</p>
+  </header>
+
+  <div class="page-body page-body--single">
+    <div id="markdownBody" class="markdownBody">
+      <ul class="note-list">
+        {
+          notes.map((note) => (
+            <li>
+              <span class="note-title">
+                <a href={`/note/${note.id}/`} data-popup>
+                  {noteTitle(note)}
+                </a>
+              </span>
+              <span class="note-meta">{note.data.date ? note.data.date.toISOString().slice(0, 10) : ""}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href="/tag/">← All tags</a></p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,30 +1,85 @@
 ---
-//Astro脚本区域
-//两个横线包裹，是Astro组件的前端脚本区
-//这块代码只在开发/构建阶段执行，最终不会打包到浏览器
-//这里是空的，代表没有定义变量，导入组件，读取数据等逻辑
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  SITE,
+  formatDate,
+  noteTitle,
+  sortNotes,
+  yearOf,
+} from "../lib/site";
+
+const notes = sortNotes(await getCollection("notes")).filter(
+  (entry) => !(import.meta.env.PROD && entry.data.draft),
+);
+
+const byYear = new Map<string, typeof notes>();
+for (const note of notes) {
+  const year = yearOf(note.data.date);
+  if (!byYear.has(year)) byYear.set(year, []);
+  byYear.get(year)!.push(note);
+}
+
+const years = [...byYear.keys()].sort((a, b) => b.localeCompare(a));
+const tagCount = new Set(notes.flatMap((note) => note.data.tags ?? [])).size;
 ---
 
-<!-- 下面是最终输出到浏览器的HTML部分-->
-<html lang="en">
-	<head>
-		<!-- 网页字符编码，固定UTF-8格式，支持中文，各种符号 -->
-		<meta charset="utf-8" />
+<BaseLayout description={SITE.description}>
+  <header>
+    <h1>Notes</h1>
+    <p class="page-subtitle">嵌入式视觉 · 边缘 AI · 阅读与写作</p>
+  </header>
 
-		<!-- 优先加载SVG格式图标，矢量图，缩放不失真 -->
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<!-- 备用ico图，兼容老浏览器 -->
-		<link rel="icon" href="/favicon.ico" />
+  <div id="page-metadata" class="markdownBody">
+    <div class="page-description">
+      <p>
+        零散的长笔记：Jetson 上的实时视觉、CUDA 与 GStreamer 的坑、图形学笔记，以及一些读完书之后不吐不快的段落。
+      </p>
+    </div>
+    <div class="page-metadata-fields">
+      <span class="page-author">{SITE.author}</span>
+      <span>Guilin</span>
+      <span>{notes.length} notes</span>
+      <span>{tagCount} tags</span>
+    </div>
+  </div>
 
-		<!-- 视口设置，适配手机，禁止默认缩放 -->
-		<meta name="viewport" content="width=device-width" />
+  <div class="page-body page-body--single">
+    <div id="markdownBody" class="markdownBody">
+      <p>
+        这个站点的排版借鉴了 <a href="https://gwern.net/design">Gwern.net</a>：单栅衷线正文、两端对齐的窄行宽、放在页边的注释、链接后面跟着小小的来源标记，以及一个会记住选择的明暗模式。内容是自己的，版式是借来的——所以先在这里道谢。
+      </p>
+      <p>
+        想了解这套版式怎么实现，可以看 <a href="/about/">About</a>；想找特定主题，去 <a href="/tag/">Tags</a>。
+      </p>
 
-		<!-- generator元标签：标记这个网站时用Astor生成的，纯标识，不影响功能 -->
-		<!-- {Astro.generator}是Astro内置变量，会在构建时替换成版本字符串，例如“Astro 0.1.0” -->
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>s
-	</body>
-</html>
+      {
+        years.map((year) => (
+          <section class="level1">
+            <h1 class="heading">{year}</h1>
+            <ul class="note-list">
+              {byYear.get(year)!.map((note) => (
+                <li>
+                  <span class="note-title">
+                    <a href={`/note/${note.id}/`} data-popup>
+                      {noteTitle(note)}
+                    </a>
+                  </span>
+                  <span class="note-meta">{formatDate(note.data.date)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      {
+        notes.length === 0 && (
+          <p>
+            还没有笔记。在仓库的 <code>note/</code> 目录里新建一个 <code>.md</code> 文件，它就会出现在这里。
+          </p>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
