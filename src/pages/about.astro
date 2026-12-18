@@ -1,0 +1,116 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../lib/site";
+---
+
+<BaseLayout
+  title="About"
+  description="关于这个站点：作者、设计来源与技术实现。"
+  bodyClass="page-about"
+>
+  <header>
+    <h1>About</h1>
+    <p class="page-subtitle">关于这个站点</p>
+  </header>
+
+  <div id="page-metadata" class="markdownBody">
+    <div class="page-metadata-fields">
+      <span class="page-author">{SITE.author}</span>
+      <span>Guilin</span>
+      <span>Since 2025</span>
+    </div>
+  </div>
+
+  <div class="page-body page-body--single">
+    <div id="markdownBody" class="markdownBody">
+      <h2>关于我</h2>
+      <p>
+        袁思鹏，桂林信息科技学院测控技术与仪器专业。主要在做嵌入式视觉：Jetson 上的实时推理、CUDA 与 GStreamer
+        管线、摄像头标定与 PCB 打样，偶尔也写点图形学和静态站点相关的东西。这里放的是比较长的笔记，短的想法一般留在别处。
+      </p>
+
+      <h2>版式来源</h2>
+      <p>
+        整个前端是照着 <a href="https://gwern.net/design">Gwern.net</a> 的阅读体验重做的。没有照搬它的
+        CSS（那是一份三十多万字节、十几年迭代出来的文件），而是把它的排版决策拆出来，用 CSS
+        变量和一组 Astro 组件重新实现。具体对应关系：
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Gwern.net 的做法</th>
+              <th>本站实现</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>935px 单栅、20px 衷线、两端对齐、1.75em 首行缩进</td>
+              <td><code>src/styles/gwern.css</code> 的 tokens 与 <code>#markdownBody</code></td>
+            </tr>
+            <tr>
+              <td>右侧页边注（margin notes / sidenotes）</td>
+              <td>脚注自动提升为页边注：<code>rehype-sidenotes.mjs</code> + <code>scripts/site.ts</code></td>
+            </tr>
+            <tr>
+              <td>链接后的来源小标记、虚线标注链接</td>
+              <td><code>rehype-link-icons.mjs</code> 与 <code>a[data-link-icon]</code></td>
+            </tr>
+            <tr>
+              <td>悬停预览（popups）</td>
+              <td>构建期生成 <code>/popups.json</code>，客户端浮层</td>
+            </tr>
+            <tr>
+              <td>左上目录、编号、悬停高亮</td>
+              <td><code>Toc.astro</code>，编号用 CSS 计数器</td>
+            </tr>
+            <tr>
+              <td>右对齐小型大写 H1、大写虚线 H2</td>
+              <td>正文标题样式，宽屏时标题向左悬挂 1em</td>
+            </tr>
+            <tr>
+              <td>明/暗双主题，纯黑改为 #161616</td>
+              <td><code>data-theme</code> + 左下角浮动切换条</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        差异也是有的：Gwern 把注释排在左侧页边，本站把目录放在左侧、注释放在右侧，这样两者不会抢同一块空白。窄于
+        1480px 时注释会自动落回正文，作为缩进的小块。
+      </p>
+
+      <h2>怎么写笔记</h2>
+      <p>
+        在仓库的 <code>note/</code> 目录新建一个 Markdown 文件即可，文件名就是 URL：<code>note/1.md</code> 对应
+        <code>/note/1/</code>。开头可以写 front-matter（也可以不写，标题会取正文第一行的 <code>#</code> 标题）：
+      </p>
+
+      <pre><code>---
+  title: 标题
+  description: 一句话摘要，会出现在首页和悬停预览里
+  date: 2026-12-18
+  tags: [Jetson, CUDA]
+  ---
+
+  正文……</code></pre>
+
+      <p>
+        脚注用标准的 <code>[^1]</code> 语法，构建时会被搬到你引用的那一行旁边的页边里；宽屏才看得到，窄屏会落回正文。<code>&gt; [!NOTE]</code> 这样的引用块会变成带色边的提示块。
+      </p>
+
+      <h2>技术栈</h2>
+      <p>
+        Astro 静态站点 + 少量客户端脚本，字体自托管（Source Serif 4 / Source Sans 3 / IBM Plex Mono），
+        部署在 GitHub Pages。没有前端框架，没有分析脚本。
+      </p>
+
+      <h2>联系</h2>
+      <p>
+        代码在 <a href={SITE.github}>GitHub</a>，问题可以直接开 issue。邮件：<code>1565541956@qq.com</code>。
+      </p>
+    </div>
+  </div>
+</BaseLayout>
