@@ -1,0 +1,75 @@
+---
+// src/components/Head.astro
+// metrics 数组统一配置元数据行：
+// - label: 显示文字
+// - percent: 0-100，渲染圆环 svg
+// - value: 纯数字，不画圆环
+
+import '../styles/components/head.css';
+
+interface Metric {
+  label: string;
+  percent?: number;
+  value?: number | string;
+}
+
+interface Props {
+  title?: string;
+  tags?: string[];
+  description?: string;
+  created?: string;
+  modified?: string;
+  metrics?: Metric[];
+}
+
+const {
+  title = "About Daniers",
+  tags = ["Writing", "Security", "Programming", "Learning", "Life"],
+  description = "You don’t have to understand me, just care about my words.",
+  created = "2026-12-19",
+  modified = "now",
+  metrics = [
+    { label: "finished", percent: 100 },
+    { label: "certainty: highly likely", percent: 90 },
+    { label: "importance", value: 1 },
+    { label: "writing", percent: 25 },
+  ],
+} = Astro.props;
+---
+
+<header class="page-head">
+  <h1 class="page-title">{title}</h1>
+
+  <ul class="page-tags">
+    {tags.map((tag) => <li>{tag}</li>)}
+  </ul>
+
+  <p class="page-description">{description}</p>
+
+  <p class="page-meta">
+    <span>{created} – {modified}</span>
+
+    {metrics.map((m) => (
+      <>
+        <span>·</span>
+        <span class="meta-italic">
+          {m.label}
+          {m.value !== undefined && <>: {m.value}</>}
+          {m.percent !== undefined && (
+            <img
+              class="meta-ring"
+              src={`/images/circl/circle-${m.percent}.svg`}
+              alt=""
+              width="14"
+              height="14"
+            />
+          )}
+        </span>
+      </>
+    ))}
+  </p>
+
+  <p class="page-aux">
+    <a href="#">backlinks</a> · <a href="#">similar</a> · <a href="#">bibliography</a>
+  </p>
+</header>

@@ -1,0 +1,87 @@
+.page-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* 1. 标题 */
+.page-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin: 0 0 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* 2. 标签行 */
+.page-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  font-style: italic;
+  font-size: 0.9rem;         /* 0.8 → 0.9，稍微大一点 */
+  color: #000;
+}
+
+.page-tags li::after {
+  content: ",";
+}
+.page-tags li:last-child::after {
+  content: "";
+}
+
+/* 3. 描述：更大更黑，行宽稍微放宽 */
+.page-description {
+  font-style: italic;
+  font-size: 1.15rem;
+  font-weight: 600;          /* 关键：用 600 粗斜体 */
+  color: #000;
+  line-height: 1.45;
+  margin: 0 0 1.6rem;
+  max-width: 75ch;
+}
+
+/* 4. 元数据行：放大、加黑、拉开间距 */
+.page-meta {
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;        /* 0.95 → 1.05 */
+  color: #000;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.6rem;
+}
+
+.meta-italic {
+  font-style: italic;
+  font-weight: 600;          /* 关键 */
+  color: #000;
+}
+
+/* 5. 辅助链接 */
+.page-aux {
+  margin: 0;
+  font-size: 1.05rem;        /* 0.95 → 1.05，和元数据行对齐 */
+  color: #000;
+}
+
+.page-aux a {
+  color: #000;
+  text-decoration: underline;
+}
+
+.page-aux a:hover {
+  text-decoration: none;
+}
+
+.meta-ring {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.25em;
+}

@@ -1,14 +1,17 @@
 ---
-// src/index.astro
+// src/pages/index.astro
+import '../styles/global.css';
 import Topbar from '../components/Topbar.astro';
+import Head from '../components/Head.astro';
 ---
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-	</head>
-	<body>
-		<main class="container">
-			<Topbar />
-		</main>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <main class="container">
+      <Topbar />
+      <Head />
+    </main>
+  </body>
 </html>

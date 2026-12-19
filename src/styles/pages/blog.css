@@ -1,0 +1,60 @@
+.blog-year {
+  margin-bottom: 2.5rem;
+}
+
+.blog-year-title {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  text-align: right;
+  margin: 0;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid #444;
+  line-height: 1.2;
+}
+
+.blog-index {
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;                /* 关键：去掉左缩进，和横线左端对齐 */
+}
+
+.blog-index li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.125rem;       /* 恢复到接近正文大小 */
+  line-height: 1.4;
+}
+
+.blog-star {
+  color: #444;
+  font-size: 0.85em;
+  flex-shrink: 0;
+}
+
+.blog-index a {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  font-weight: 700;          /* 新增：标题加粗 */
+}
+
+.blog-index a:hover {
+  text-decoration: none;
+}
+
+.blog-date {
+  color: #000;
+  font-size: 1em;
+}
+
+@media (max-width: 649px) {
+  .blog-year-title {
+    font-size: 1.4rem;
+  }
+  .blog-index li {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,40 @@
+.topbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.topbar a {
+  padding: 5px 15px;
+  border: 1px dotted #000;
+  text-align: center;
+  text-decoration: none;
+  color: #666;              /* 默认灰色 */
+  font-size: 20px;
+  font-weight: 600;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.topbar a:hover,
+.topbar a:focus {
+  color: #fff;
+  background: #000;
+  border-color: #000;
+}
+
+.topbar a:focus-visible {
+  outline: none;
+  border-color: #000;
+}
+
+.topbar a + a {
+  margin-left: -1px;
+}
+
+@media (max-width: 700px) {
+  .topbar a {
+    padding: 4px 10px;
+    font-size: 18px;
+  }
+}
