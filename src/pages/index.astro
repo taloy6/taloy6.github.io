@@ -1,16 +1,14 @@
 ---
+// src/index.astro
+import Topbar from '../components/Topbar.astro';
 ---
-
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<meta charset="UTF-8" />
 	</head>
 	<body>
-		<h1>My Astro</h1>
+		<main class="container">
+			<Topbar />
+		</main>
 	</body>
 </html>
