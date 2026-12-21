@@ -1,0 +1,53 @@
+---
+import '../styles/components/page-header.css';
+
+interface Metric {
+  label: string;
+  value: number;
+}
+
+interface Props {
+  title?: string;
+  tags?: string[];
+  description?: string;
+  created?: string;
+  modified?: string;
+  metrics?: Metric[];
+}
+
+const {
+  title = 'About Daniers',
+  tags = ['Writing', 'Security', 'Programming', 'Learning', 'Life'],
+  description = 'You don’t have to understand me, just care about my words.',
+  created = '2026-12-19',
+  modified = 'now',
+  metrics = [
+    { label: 'finished', value: 0 },
+    { label: 'writing', value: 1 },
+    { label: 'archive', value: 0 },
+  ],
+} = Astro.props;
+---
+
+<header class="page-head">
+  <h1 class="page-title">{title}</h1>
+
+  <ul class="page-tags">
+    {tags.map((tag) => <li>{tag}</li>)}
+  </ul>
+
+  <p class="page-description">{description}</p>
+
+  <p class="page-meta">
+    <span>{created} – {modified}</span>
+
+    {metrics.map((m) => (
+      <>
+        <span>·</span>
+        <span class="meta-italic">
+          {m.label}: {m.value}
+        </span>
+      </>
+    ))}
+  </p>
+</header>

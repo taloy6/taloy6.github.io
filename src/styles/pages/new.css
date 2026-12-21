@@ -1,0 +1,60 @@
+.changelog {
+  margin-top: 2rem;
+  color: #222;
+}
+
+.year-title {
+  text-align: right;
+  font-size: var(--GW-year-title-size);
+  font-weight: 700;
+  margin: 2.5rem 0 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #444;
+}
+
+.month-title {
+  font-size: var(--GW-month-title-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 1.8rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px dotted #888;
+}
+
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.2rem;
+}
+
+.post-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0.65rem 0;
+  font-size: 1em;
+  line-height: 1.6;
+}
+
+.post-star {
+  flex: none;
+  color: #444;
+}
+
+.post-link {
+  color: #000;
+  text-decoration: underline dotted #999;
+  text-underline-offset: 0.15em;
+  font-weight: 700;
+}
+.post-link:hover {
+  text-decoration-style: solid;
+  color: #000;
+}
+
+@media (max-width: 649px) {
+  .post-item {
+    line-height: 1.45;
+  }
+}

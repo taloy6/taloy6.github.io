@@ -1,76 +1,35 @@
 ---
-// src/pages/blog.astro
-import '../styles/global.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { listingPageMetadata } from '../data/page-meta';
+import { blogPosts } from '../data/posts';
 import '../styles/pages/blog.css';
-import Topbar from '../components/Topbar.astro';
-import Head from '../components/Head.astro';
+import { formatMonthDay, groupPostsByYear } from '../utils/post-groups';
 
-const postsByYear = [
-  {
-    year: "2026",
-    posts: [
-      { title: "LLM Time Travel Visualization", date: "09-02", link: "/blog/2026/llm-time-travel" },
-      { title: "Face Recognition Training App", date: "06-20", link: "/blog/2026/face-recognition-app" },
-      { title: "Better Fiction via Retcon Planning", date: "06-02", link: "/blog/2026/retcon-planning" },
-      { title: "30 Questions for Hans Moravec", date: "04-22", link: "/blog/2026/hans-moravec" },
-      { title: "25 Questions for Alexander Young", date: "04-10", link: "/blog/2026/alexander-young" },
-      { title: "Jacky Rabbit and the Empty Jam Pot", date: "03-09", link: "/blog/2026/jacky-rabbit" },
-      { title: "First, Make Me Care", date: "01-14", link: "/blog/2026/make-me-care" },
-    ],
-  },
-  {
-    year: "2025",
-    posts: [
-      { title: "Conference Fermi Problems", date: "07-06", link: "/blog/2025/fermi-problems" },
-      { title: "Perfume Reviews", date: "07-05", link: "/blog/2025/perfume-reviews" },
-      { title: "Tracking Phishing Bots Via Locations", date: "06-04", link: "/blog/2025/phishing-bots" },
-      { title: "Towards Better LLM Creative Writing", date: "05-29", link: "/blog/2025/llm-creative-writing" },
-      { title: "Conferences As D&D Tabletops", date: "05-28", link: "/blog/2025/conferences-dnd" },
-      { title: "Hacking Pinball High Scores", date: "05-28", link: "/blog/2025/pinball-high-scores" },
-      { title: "Bell, Crow, Moon: 11 Variations", date: "05-25", link: "/blog/2025/bell-crow-moon" },
-      { title: "You Could've Invented Transformers", date: "05-25", link: "/blog/2025/invented-transformers" },
-    ],
-  },
-];
+const page = {
+  title: 'Blog Posts',
+  description: 'Reverse-chronological index of my short-form writings (including off-site):',
+  tags: ['Writing', 'Notes'],
+};
+
+const postsByYear = groupPostsByYear(blogPosts);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Blog Posts</title>
-  </head>
-  <body>
-    <main>
-      <Topbar />
+<SiteLayout title={page.title} description={page.description}>
+  <PageHeader {...page} {...listingPageMetadata} />
 
-      <Head
-        title="Blog Posts"
-        tags={["Writing", "Notes"]}
-        description="Reverse-chronological index of my short-form writings (including off-site):"
-        created="2026-12-19"
-        modified="now"
-        metrics={[
-          { label: "finished", percent: 100 },
-          { label: "certainty: highly likely", percent: 90 },
-          { label: "importance", value: 1 },
-        ]}
-      />
-
-      {postsByYear.map((group) => (
-        <section class="blog-year">
-          <h2 class="blog-year-title">{group.year}</h2>
-          <ul class="blog-index">
-            {group.posts.map((post) => (
-              <li>
-                <span class="blog-star">✦</span>
-                <a href={post.link}>{post.title}</a>
-                <span class="blog-date">({post.date})</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </main>
-  </body>
-</html>
+  {postsByYear.map((group) => (
+    <section class="blog-year">
+      <h2 class="blog-year-title">{group.year}</h2>
+      <ul class="blog-index">
+        {group.posts.map((post) => (
+          <li>
+            <span class="blog-star" aria-hidden="true">❃</span>
+            <a href={post.href}>{post.title}</a>
+            <span class="blog-date">({formatMonthDay(post.date)})</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</SiteLayout>

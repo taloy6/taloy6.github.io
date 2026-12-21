@@ -1,0 +1,42 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LibraryCard from '../components/LibraryCard.astro';
+import { libraryCategories } from '../data/library';
+import '../styles/pages/library.css';
+
+const page = {
+  title: 'The Library',
+  description: 'A growing index of study notes and reference material, arranged by subject.',
+  tags: ['Subjects', 'Notes', 'References'],
+};
+---
+
+<SiteLayout title={page.title} description={page.description}>
+  <PageHeader
+    {...page}
+    created="2026-12-20"
+    modified="now"
+    metrics={[
+      { label: 'collections', value: libraryCategories.length },
+      { label: 'active pages', value: 0 },
+    ]}
+  />
+
+  <section class="library-index" aria-label="Subject archive">
+    <div class="library-index-caption" aria-hidden="true">
+      <span>SUBJECT ARCHIVE / FIELD NOTES</span>
+      <span>{String(libraryCategories.length).padStart(2, '0')} SUBJECTS</span>
+    </div>
+
+    <ul class="library-grid">
+      {libraryCategories.map((category) => (
+        <li>
+          <LibraryCard {...category} />
+        </li>
+      ))}
+    </ul>
+
+    <p class="library-index-note">Each subject opens into a deeper archive as its notes take shape.</p>
+  </section>
+</SiteLayout>

@@ -1,0 +1,6 @@
+.symbol {
+  display: inline-block;
+  flex: none;
+  vertical-align: baseline;
+  transform: translateY(0.08em);
+}

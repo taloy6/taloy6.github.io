@@ -1,3 +1,4 @@
+/* Self-hosted font files used by the page styles. */
 @font-face {
   font-family: "Source Serif 4";
   src: url("/fonts/source-serif-4-latin-400-normal.woff2") format("woff2");
@@ -55,10 +56,19 @@
 }
 
 :root {
+  /* Shared content width and type scale. */
   --GW-body-max-width: 935px;
   --GW-body-side-padding: 20px;
   --GW-body-text-font-size: 20px;
   --GW-line-height: 1.55;
+
+  /* Shared index heading and symbol sizes. */
+  --GW-year-title-size: 1.75rem;
+  --GW-month-title-size: 1.4rem;
+
+  --GW-symbol-size-l1: 0.85em;
+  --GW-symbol-size-l2: 0.75em;
+  --GW-symbol-size-l3: 0.65em;
 }
 
 @media (max-width: 649px) {
@@ -66,5 +76,10 @@
     --GW-body-side-padding: 16px;
     --GW-body-text-font-size: 18px;
     --GW-line-height: 1.45;
+    --GW-year-title-size: 1.4rem;
+    --GW-month-title-size: 1.15rem;
+    --GW-symbol-size-l1: 0.8em;
+    --GW-symbol-size-l2: 0.7em;
+    --GW-symbol-size-l3: 0.6em;
   }
 }

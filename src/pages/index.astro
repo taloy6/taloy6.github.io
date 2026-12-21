@@ -1,19 +1,14 @@
 ---
 // src/pages/index.astro
-import '../styles/global.css';
-import Topbar from '../components/Topbar.astro';
-import Head from '../components/Head.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const page = {
+  title: 'About Daniers',
+  description: 'You don’t have to understand me, just care about my words.',
+};
 ---
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>About Daniers</title>
-  </head>
-  <body>
-    <main class="container">
-      <Topbar />
-      <Head />
-    </main>
-  </body>
-</html>
+
+<SiteLayout {...page}>
+  <PageHeader />
+</SiteLayout>
