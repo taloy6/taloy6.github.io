@@ -2,7 +2,12 @@
   margin-bottom: 2.5rem;
 }
 
-.blog-year-title {
+.blog-group {
+  margin-bottom: 2.5rem;
+}
+
+.blog-year-title,
+.blog-group-title {
   font-family: "Source Serif 4", Georgia, serif;
   font-size: var(--GW-year-title-size);
   font-weight: 400;
@@ -22,18 +27,18 @@
   align-items: baseline;
   gap: 0.55rem;
   margin-bottom: 0.65rem;
-  font-size: 1.125rem;
+  font-size: var(--GW-index-entry-font-size);
   line-height: 1.4;
 }
 
 .blog-star {
-  color: #444;
+  color: var(--GW-line-color);
   font-size: 0.85em;
   flex-shrink: 0;
 }
 
 .blog-index a {
-  color: #000;
+  color: var(--GW-body-color);
   text-decoration: underline;
   text-underline-offset: 0.15em;
   font-weight: 700;
@@ -44,15 +49,13 @@
 }
 
 .blog-date {
-  color: #000;
+  color: var(--GW-body-color);
   font-size: 1em;
 }
 
 @media (max-width: 649px) {
-  .blog-year-title {
+  .blog-year-title,
+  .blog-group-title {
     font-size: var(--GW-year-title-size);
-  }
-  .blog-index li {
-    font-size: 1rem;
   }
 }

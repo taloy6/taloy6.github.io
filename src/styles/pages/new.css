@@ -1,6 +1,6 @@
 .changelog {
   margin-top: 2rem;
-  color: #222;
+  color: var(--GW-secondary-color);
 }
 
 .year-title {
@@ -35,18 +35,32 @@
 
 .post-star {
   flex: none;
-  color: #444;
+  color: var(--GW-line-color);
 }
 
 .post-link {
-  color: #000;
-  text-decoration: underline dotted #999;
+  color: var(--GW-body-color);
+  text-decoration: underline dotted var(--GW-link-decoration-color);
   text-underline-offset: 0.15em;
   font-weight: 700;
 }
+
+.post-title {
+  color: var(--GW-body-color);
+  font-weight: 700;
+}
+
+.post-kind {
+  flex: none;
+  color: var(--GW-muted-color);
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-size: var(--GW-post-kind-font-size);
+  letter-spacing: 0.06em;
+}
+
 .post-link:hover {
   text-decoration-style: solid;
-  color: #000;
+  color: var(--GW-body-color);
 }
 
 @media (max-width: 649px) {

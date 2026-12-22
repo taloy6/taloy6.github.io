@@ -7,4 +7,63 @@ import '../styles/components/topbar.css';
   {navigationItems.map((item) => (
     <a href={item.href}>{item.label}</a>
   ))}
+  <button
+    class="theme-toggle"
+    type="button"
+    data-theme-toggle
+    aria-label="Toggle color theme"
+    title="Toggle color theme"
+  >
+    <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">◐</span>
+    <span data-theme-label>Theme</span>
+  </button>
 </nav>
+
+<script>
+  const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const themeIcon = themeButton?.querySelector<HTMLElement>('[data-theme-icon]');
+  const themeLabel = themeButton?.querySelector<HTMLElement>('[data-theme-label]');
+
+  if (!themeButton || !themeIcon || !themeLabel) {
+    throw new Error('Theme toggle markup is missing.');
+  }
+
+  const root = document.documentElement;
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const getActiveTheme = () =>
+    root.dataset.theme ?? (systemTheme.matches ? 'dark' : 'light');
+
+  const updateThemeButton = () => {
+    const isDark = getActiveTheme() === 'dark';
+    const nextTheme = isDark ? 'light' : 'dark';
+    const label = `Switch to ${nextTheme} theme`;
+
+    themeButton.setAttribute('aria-label', label);
+    themeButton.setAttribute('title', label);
+    themeButton.setAttribute('aria-pressed', String(isDark));
+    themeIcon.textContent = isDark ? '☾' : '☼';
+    themeLabel.textContent = isDark ? 'Dark' : 'Light';
+  };
+
+  themeButton.addEventListener('click', () => {
+    const nextTheme = getActiveTheme() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = nextTheme;
+
+    try {
+      localStorage.setItem('daniers-theme', nextTheme);
+    } catch (error) {
+      console.error('Unable to save the theme preference.', error);
+    }
+
+    updateThemeButton();
+  });
+
+  systemTheme.addEventListener('change', () => {
+    if (!root.dataset.theme) {
+      updateThemeButton();
+    }
+  });
+
+  updateThemeButton();
+</script>

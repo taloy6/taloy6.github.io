@@ -56,24 +56,48 @@
 }
 
 :root {
+  color-scheme: light;
+
   /* Shared content width and type scale. */
   --GW-body-max-width: 935px;
   --GW-body-side-padding: 20px;
   --GW-body-text-font-size: 20px;
   --GW-line-height: 1.55;
+  --GW-drop-cap-size: 3.2em;
+
+  /* Shared interface colors. */
+  --GW-body-color: #000;
+  --GW-background-color: #fff;
+  --GW-muted-color: #666;
+  --GW-subtle-color: #555;
+  --GW-secondary-color: #222;
+  --GW-strong-color: #111;
+  --GW-link-decoration-color: #999;
+  --GW-inverse-color: #fff;
+
+  /* Library card colors and artwork adapt to the active theme. */
+  --GW-card-background-color: #fff;
+  --GW-card-text-color: #000;
+  --GW-card-subtle-color: #555;
+  --GW-card-secondary-color: #333;
+  --GW-card-faint-color: #777;
+  --GW-card-border-color: #777;
+  --GW-card-accent-color: #a44732;
+  --GW-card-hover-background-color: #fffefa;
+  --GW-card-artwork-filter: none;
 
   /* Shared index heading and symbol sizes. */
   --GW-year-title-size: 1.75rem;
   --GW-month-title-size: 1.4rem;
+  --GW-index-entry-font-size: 1.125rem;
+  --GW-post-kind-font-size: 0.72rem;
 
   --GW-symbol-size-l1: 0.85em;
   --GW-symbol-size-l2: 0.75em;
   --GW-symbol-size-l3: 0.65em;
-
-  /* Shared semantic horizontal-rule styles. */
-  --GW-line-color: #444;
   --GW-line-width: 1px;
   --GW-hr-icon-size: 1em;
+  --GW-line-color: #444;
 }
 
 @media (max-width: 649px) {
@@ -83,8 +107,59 @@
     --GW-line-height: 1.45;
     --GW-year-title-size: 1.4rem;
     --GW-month-title-size: 1.15rem;
+    --GW-index-entry-font-size: 1rem;
     --GW-symbol-size-l1: 0.8em;
     --GW-symbol-size-l2: 0.7em;
     --GW-symbol-size-l3: 0.6em;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --GW-body-color: #eee;
+  --GW-background-color: #111;
+  --GW-muted-color: #aaa;
+  --GW-subtle-color: #aaa;
+  --GW-secondary-color: #ccc;
+  --GW-strong-color: #f2f2f2;
+  --GW-link-decoration-color: #888;
+  --GW-inverse-color: #111;
+  --GW-line-color: #aaa;
+  --GW-card-background-color: #1b1b1b;
+  --GW-card-text-color: #eee;
+  --GW-card-subtle-color: #bdbdbd;
+  --GW-card-secondary-color: #ccc;
+  --GW-card-faint-color: #aaa;
+  --GW-card-border-color: #777;
+  --GW-card-accent-color: #e18a70;
+  --GW-card-hover-background-color: #292929;
+  --GW-card-artwork-filter: brightness(3.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --GW-body-color: #eee;
+    --GW-background-color: #111;
+    --GW-muted-color: #aaa;
+    --GW-subtle-color: #aaa;
+    --GW-secondary-color: #ccc;
+    --GW-strong-color: #f2f2f2;
+    --GW-link-decoration-color: #888;
+    --GW-inverse-color: #111;
+    --GW-line-color: #aaa;
+    --GW-card-background-color: #1b1b1b;
+    --GW-card-text-color: #eee;
+    --GW-card-subtle-color: #bdbdbd;
+    --GW-card-secondary-color: #ccc;
+    --GW-card-faint-color: #aaa;
+    --GW-card-border-color: #777;
+    --GW-card-accent-color: #e18a70;
+    --GW-card-hover-background-color: #292929;
+    --GW-card-artwork-filter: brightness(3.2);
   }
 }

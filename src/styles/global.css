@@ -7,8 +7,8 @@ html, body {
 
 body {
   font-family: "Source Serif 4", Georgia, serif;
-  color: #000;
-  background: #fff;
+  color: var(--GW-body-color);
+  background: var(--GW-background-color);
   line-height: var(--GW-line-height);
   font-size: var(--GW-body-text-font-size);
 }

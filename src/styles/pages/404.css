@@ -1,0 +1,20 @@
+.not-found {
+  max-width: var(--GW-body-max-width);
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.not-found h1 {
+  margin: 0 0 0.5em;
+  font-size: var(--GW-year-title-size);
+}
+
+.not-found p {
+  margin: 0 0 1em;
+}
+
+.not-found a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

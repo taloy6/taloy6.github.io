@@ -5,36 +5,31 @@ import PageHeader from '../components/PageHeader.astro';
 import Hr from '../components/Hr.astro';
 import { listingPageMetadata } from '../data/page-meta';
 import '../styles/pages/blog.css';
-import { formatMonthDay, groupPostsByYear } from '../utils/post-groups';
+import { formatMonthDay } from '../utils/post-groups';
+import { groupEntriesByFirstPathSegment } from '../utils/content-groups';
 
 const page = {
-  title: 'Blog Posts',
-  description: 'Reverse-chronological index of my short-form writings (including off-site):',
-  tags: ['Writing', 'Notes'],
+  title: 'Essays',
+  description: 'Essays organized by topic.',
+  tags: ['Writing', 'Essays'],
 };
 
-const blogPosts = (await getCollection('blog')).map((post) => ({
-  title: post.data.title,
-  date: post.data.date,
-  href: `/blog/${post.id}`,
-}));
-
-const postsByYear = groupPostsByYear(blogPosts);
+const essaysByTopic = groupEntriesByFirstPathSegment(await getCollection('essays'));
 ---
 
 <SiteLayout title={page.title} description={page.description}>
   <PageHeader {...page} {...listingPageMetadata} />
 
-  {postsByYear.map((group) => (
-    <section class="blog-year">
-      <h2 class="blog-year-title">{group.year}</h2>
+  {essaysByTopic.map((group) => (
+    <section class="blog-group">
+      <h2 class="blog-group-title">{group.key}</h2>
       <Hr level="year" />
       <ul class="blog-index">
-        {group.posts.map((post) => (
+        {group.entries.map((essay) => (
           <li>
             <span class="blog-star" aria-hidden="true">❃</span>
-            <a href={post.href}>{post.title}</a>
-            <span class="blog-date">({formatMonthDay(post.date)})</span>
+            <a href={`/blog/${essay.id}`}>{essay.data.title}</a>
+            <span class="blog-date">({formatMonthDay(essay.data.date)})</span>
           </li>
         ))}
       </ul>

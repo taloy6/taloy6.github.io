@@ -19,22 +19,6 @@ function sortNewestFirst<T extends Post>(posts: readonly T[]) {
   return [...posts].sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export function groupPostsByYear<T extends Post>(posts: readonly T[]) {
-  const groups = new Map<string, T[]>();
-
-  for (const post of sortNewestFirst(posts)) {
-    const year = post.date.slice(0, 4);
-    const yearPosts = groups.get(year) ?? [];
-    yearPosts.push(post);
-    groups.set(year, yearPosts);
-  }
-
-  return [...groups].map(([year, yearPosts]) => ({
-    year,
-    posts: yearPosts,
-  }));
-}
-
 export function groupPostsByMonth<T extends Post>(posts: readonly T[]) {
   const years = new Map<string, Map<number, T[]>>();
 

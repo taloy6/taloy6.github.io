@@ -1,5 +1,6 @@
 ---
 import Hr from './Hr.astro';
+import '../styles/components/library-card-artwork.css';
 
 interface Props {
   number: string;
@@ -68,8 +69,9 @@ const {
     display: flex;
     flex-direction: column;
     padding: 1rem 1.1rem 0.9rem;
-    border: 1px solid #777;
-    background: #fff;
+    border: 1px solid var(--GW-card-border-color);
+    color: var(--GW-card-text-color);
+    background: var(--GW-card-background-color);
     transition: border-color 160ms ease, background-color 160ms ease;
   }
 
@@ -87,14 +89,14 @@ const {
   }
 
   .library-card-number {
-    color: #a44732;
+    color: var(--GW-card-accent-color);
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.08em;
   }
 
   .library-card-section {
-    color: #555;
+    color: var(--GW-card-subtle-color);
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -133,7 +135,7 @@ const {
   }
 
   .library-card-title a:focus-visible::after {
-    outline: 2px solid #111;
+    outline: 2px solid var(--GW-strong-color);
     outline-offset: 4px;
   }
 
@@ -141,7 +143,7 @@ const {
     display: inline-block;
     margin-left: 0.4em;
     font-family: "Source Sans 3", Arial, sans-serif;
-    color: #a44732;
+    color: var(--GW-card-accent-color);
     font-size: 0.65em;
     transition: transform 160ms ease;
   }
@@ -149,7 +151,7 @@ const {
   .library-card-description {
     max-width: 34ch;
     margin: 0;
-    color: #333;
+    color: var(--GW-card-secondary-color);
     font-size: 0.92rem;
     line-height: 1.5;
   }
@@ -181,7 +183,7 @@ const {
     gap: 0.3rem 0.8rem;
     margin: 0;
     padding: 0;
-    color: #444;
+    color: var(--GW-card-text-color);
     font-family: "Source Sans 3", Arial, sans-serif;
     font-size: 0.72rem;
     list-style: none;
@@ -189,14 +191,14 @@ const {
 
   .library-card-status {
     flex: none;
-    color: #777;
+    color: var(--GW-card-faint-color);
     font-size: 0.68rem;
     letter-spacing: 0.06em;
   }
 
   .library-card--linked:hover {
-    border-color: #a44732;
-    background-color: #fffefa;
+    border-color: var(--GW-card-accent-color);
+    background-color: var(--GW-card-hover-background-color);
   }
 
   .library-card--linked:hover .library-card-arrow {

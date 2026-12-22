@@ -4,17 +4,23 @@ import Collapse from '../../components/Collapse.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import '../../styles/pages/post.css';
+import { createBacklinksIndex } from '../../utils/backlinks';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const [essays, notes, diary] = await Promise.all([
+    getCollection('essays'),
+    getCollection('notes'),
+    getCollection('diary'),
+  ]);
+  const backlinksIndex = createBacklinksIndex([...essays, ...notes, ...diary]);
 
-  return posts.map((post) => ({
+  return essays.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, backlinks: backlinksIndex[`/blog/${post.id}`] ?? [] },
   }));
 }
 
-const { post } = Astro.props;
+const { post, backlinks } = Astro.props;
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3);
 const { title, date, description, tags } = post.data;
@@ -46,6 +52,18 @@ const pageDescription = description ?? `${title} — Daniers.`;
       </Collapse>
     )}
     <Content />
-    <p class="post-return"><a href="/blog">Back to Blog</a></p>
+    {backlinks.length > 0 && (
+      <Collapse summary={`Backlinks (${backlinks.length})`}>
+        <ul class="post-backlinks">
+          {backlinks.map((backlink) => (
+            <li>
+              <a href={backlink.sourceHref}>{backlink.sourceTitle}</a>
+              <p class="post-backlink-context">{backlink.context}</p>
+            </li>
+          ))}
+        </ul>
+      </Collapse>
+    )}
+    <p class="post-return"><a href="/blog">Back to Essays</a></p>
   </article>
 </SiteLayout>

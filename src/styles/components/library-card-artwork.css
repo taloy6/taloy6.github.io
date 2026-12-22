@@ -1,0 +1,3 @@
+.library-card-artwork img {
+  filter: var(--GW-card-artwork-filter);
+}

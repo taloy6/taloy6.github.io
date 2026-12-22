@@ -8,6 +8,14 @@
   margin: 0 0 1em;
 }
 
+.post-content > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.07em 0.08em 0 0;
+  font-size: var(--GW-drop-cap-size);
+  font-weight: 700;
+  line-height: 0.8;
+}
+
 .post-content h2,
 .post-content h3 {
   line-height: 1.25;
@@ -40,6 +48,32 @@
   margin-left: 1.25em;
 }
 
+.post-backlinks {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.post-backlinks li + li {
+  margin-top: 1em;
+}
+
+.post-backlink-context {
+  margin: 0.25em 0 0;
+  color: var(--GW-muted-color);
+  font-size: 0.9em;
+}
+
 .post-return {
   margin-top: 3em;
+}
+
+@media (max-width: 649px) {
+  .post-content > p:first-of-type::first-letter {
+    float: none;
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
 }

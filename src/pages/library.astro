@@ -1,16 +1,53 @@
 ---
+import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import LibraryCard from '../components/LibraryCard.astro';
 import Hr from '../components/Hr.astro';
 import { libraryCategories } from '../data/library';
 import '../styles/pages/library.css';
+import { formatMonthDay } from '../utils/post-groups';
+import { groupEntriesByFirstPathSegment } from '../utils/content-groups';
 
 const page = {
   title: 'The Library',
-  description: 'A growing index of study notes and reference material, arranged by subject.',
-  tags: ['Subjects', 'Notes', 'References'],
+  description: 'A browsable archive of essays, notes, diary entries, and references.',
+  tags: ['Essays', 'Notes', 'Diary', 'References'],
 };
+
+const [essays, notes, diary] = await Promise.all([
+  getCollection('essays'),
+  getCollection('notes'),
+  getCollection('diary'),
+]);
+
+const toArchiveEntry = (
+  entry: { id: string; data: { date: string; title?: string } },
+  hrefPrefix: string,
+) => ({
+  id: entry.id,
+  data: { date: entry.data.date },
+  title: entry.data.title ?? entry.data.date,
+  href: `${hrefPrefix}/${entry.id}`,
+});
+
+const archiveSections = [
+  {
+    title: 'ESSAYS',
+    groups: groupEntriesByFirstPathSegment(essays.map((entry) => toArchiveEntry(entry, '/blog'))),
+  },
+  {
+    title: 'NOTES',
+    groups: groupEntriesByFirstPathSegment(
+      notes.map((entry) => toArchiveEntry(entry, '/library/notes')),
+    ),
+  },
+  {
+    title: 'DIARY',
+    groups: groupEntriesByFirstPathSegment(diary.map((entry) => toArchiveEntry(entry, '/diary'))),
+  },
+];
+const activePageCount = essays.length + notes.length + diary.length;
 ---
 
 <SiteLayout title={page.title} description={page.description}>
@@ -20,7 +57,7 @@ const page = {
     modified="now"
     metrics={[
       { label: 'collections', value: libraryCategories.length },
-      { label: 'active pages', value: 0 },
+      { label: 'active pages', value: activePageCount },
     ]}
   />
 
@@ -40,5 +77,30 @@ const page = {
     </ul>
 
     <p class="library-index-note">Each subject opens into a deeper archive as its notes take shape.</p>
+  </section>
+
+  <section class="library-archive" aria-label="Content archive">
+    <h2 class="library-archive-title">CONTENT ARCHIVE</h2>
+    <Hr level="library" />
+
+    {archiveSections.map((section) => (
+      <section class="library-archive-collection">
+        <h3 class="library-archive-collection-title">{section.title}</h3>
+        {section.groups.map((group) => (
+          <div class="library-archive-group">
+            <h4 class="library-archive-group-title">{group.key}</h4>
+            <ul class="library-archive-list">
+              {group.entries.map((entry) => (
+                <li>
+                  <span class="blog-star" aria-hidden="true">❃</span>
+                  <a href={entry.href}>{entry.title}</a>
+                  <time datetime={entry.data.date}>({formatMonthDay(entry.data.date)})</time>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ))}
   </section>
 </SiteLayout>

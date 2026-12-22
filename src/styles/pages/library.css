@@ -6,7 +6,7 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  color: #555;
+  color: var(--GW-subtle-color);
   font-family: "Source Sans 3", Arial, sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
@@ -14,7 +14,7 @@
 }
 
 .library-index-caption span:first-child {
-  color: #111;
+  color: var(--GW-strong-color);
 }
 
 .library-grid {
@@ -32,10 +32,81 @@
 
 .library-index-note {
   margin: 1.25rem 0 0;
-  color: #666;
+  color: var(--GW-muted-color);
   font-size: 0.88rem;
   font-style: italic;
   text-align: right;
+}
+
+.library-archive {
+  margin-top: 3rem;
+}
+
+.library-archive-title {
+  margin: 0;
+  color: var(--GW-strong-color);
+  font-size: var(--GW-year-title-size);
+  text-align: right;
+}
+
+.library-archive-collection {
+  margin-top: 1.8rem;
+}
+
+.library-archive-collection-title {
+  margin: 0;
+  color: var(--GW-secondary-color);
+  font-size: var(--GW-month-title-size);
+  letter-spacing: 0.06em;
+}
+
+.library-archive-group {
+  margin-top: 0.9rem;
+}
+
+.library-archive-group-title {
+  margin: 0;
+  color: var(--GW-muted-color);
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-size: var(--GW-post-kind-font-size);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.library-archive-list {
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-archive-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0.45rem 0;
+  color: var(--GW-body-color);
+  font-size: var(--GW-index-entry-font-size);
+}
+
+.library-archive-list a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.library-archive-list a:hover {
+  text-decoration: none;
+}
+
+.library-archive-list time {
+  flex: none;
+  color: var(--GW-muted-color);
+  font-size: 0.85em;
+}
+
+.library-archive-list .blog-star {
+  color: var(--GW-line-color);
 }
 
 @media (max-width: 649px) {
@@ -50,5 +121,9 @@
 
   .library-index-caption {
     font-size: 0.65rem;
+  }
+
+  .library-archive-list li {
+    font-size: var(--GW-index-entry-font-size);
   }
 }

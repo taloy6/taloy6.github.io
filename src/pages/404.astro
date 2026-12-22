@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import '../styles/pages/404.css';
+
+const page = {
+  title: 'Page Not Found',
+  description: 'The page you requested could not be found.',
+};
+---
+
+<SiteLayout {...page}>
+  <section class="not-found">
+    <h1>404</h1>
+    <p>{page.description}</p>
+    <a href="/">Return to the homepage</a>
+  </section>
+</SiteLayout>
