@@ -1,4 +1,6 @@
 ---
+import Hr from './Hr.astro';
+
 interface Props {
   number: string;
   section: string;
@@ -46,6 +48,8 @@ const {
       <img src={`/images/library/${artwork}.svg`} alt="" width="160" height="140" />
     </figure>
   </div>
+
+  <Hr level="card" />
 
   <footer class="library-card-footer">
     <ul class="library-card-topics" aria-label="Topics">
@@ -169,7 +173,6 @@ const {
     justify-content: space-between;
     gap: 1rem;
     padding-top: 0.65rem;
-    border-top: 1px dotted #aaa;
   }
 
   .library-card-topics {

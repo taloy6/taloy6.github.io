@@ -69,6 +69,11 @@
   --GW-symbol-size-l1: 0.85em;
   --GW-symbol-size-l2: 0.75em;
   --GW-symbol-size-l3: 0.65em;
+
+  /* Shared semantic horizontal-rule styles. */
+  --GW-line-color: #444;
+  --GW-line-width: 1px;
+  --GW-hr-icon-size: 1em;
 }
 
 @media (max-width: 649px) {

@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import LibraryCard from '../components/LibraryCard.astro';
+import Hr from '../components/Hr.astro';
 import { libraryCategories } from '../data/library';
 import '../styles/pages/library.css';
 
@@ -28,6 +29,7 @@ const page = {
       <span>SUBJECT ARCHIVE / FIELD NOTES</span>
       <span>{String(libraryCategories.length).padStart(2, '0')} SUBJECTS</span>
     </div>
+    <Hr level="library" />
 
     <ul class="library-grid">
       {libraryCategories.map((category) => (

@@ -1,0 +1,12 @@
+---
+import '../styles/components/hr.css';
+
+interface Props {
+  className?: string;
+  level?: 'default' | 'year' | 'month' | 'library' | 'card';
+}
+
+const { className = '', level = 'default' } = Astro.props;
+---
+
+<hr class:list={['gw-hr', `gw-hr--${level}`, className]} />

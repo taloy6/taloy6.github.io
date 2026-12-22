@@ -7,9 +7,7 @@
   text-align: right;
   font-size: var(--GW-year-title-size);
   font-weight: 700;
-  margin: 2.5rem 0 0.5rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid #444;
+  margin: 2.5rem 0 0;
 }
 
 .month-title {
@@ -17,14 +15,12 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin: 1.8rem 0 0.8rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px dotted #888;
+  margin: 1.8rem 0 0;
 }
 
 .post-list {
   list-style: none;
-  margin: 0;
+  margin: 0.8rem 0 0;
   padding: 0 0 0 1.2rem;
 }
 

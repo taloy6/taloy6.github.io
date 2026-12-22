@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Symbol from '../components/Symbol.astro';
+import Hr from '../components/Hr.astro';
 import { listingPageMetadata } from '../data/page-meta';
 import { changelogPosts } from '../data/posts';
 import { groupPostsByMonth } from '../utils/post-groups';
@@ -23,10 +24,12 @@ const postsByYear = groupPostsByMonth(changelogPosts);
     {postsByYear.map((yearGroup) => (
       <section class="year-section">
         <h2 class="year-title">{yearGroup.year}</h2>
+        <Hr level="year" />
 
         {yearGroup.months.map((monthGroup) => (
           <div class="month-section">
             <h3 class="month-title">{monthGroup.label}</h3>
+            <Hr level="month" />
 
             <ul class="post-list">
               {monthGroup.posts.map((post) => (

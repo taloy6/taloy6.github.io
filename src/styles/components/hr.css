@@ -1,0 +1,36 @@
+.gw-hr {
+  border: 0;
+  width: 100%;
+  height: 0;
+  margin: 0;
+  border-top: var(--GW-line-width) solid var(--GW-line-color);
+  opacity: 1;
+}
+
+.gw-hr--year {
+  margin-top: 0.15rem;
+}
+
+.gw-hr--month {
+  border-top-style: dotted;
+  margin-top: 0;
+}
+
+.gw-hr--library {
+  margin-top: 0.55rem;
+}
+
+.gw-hr--card {
+  border-top-style: dotted;
+  opacity: 0.7;
+}
+
+/* TODO: Add a sun/moon/star SVG icon when decorative hr icons are enabled. */
+.gw-hr::after {
+  content: "";
+  display: block;
+  text-align: center;
+  opacity: 0;
+  width: var(--GW-hr-icon-size);
+  height: var(--GW-hr-icon-size);
+}

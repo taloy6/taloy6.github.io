@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import Hr from '../components/Hr.astro';
 import { listingPageMetadata } from '../data/page-meta';
 import { blogPosts } from '../data/posts';
 import '../styles/pages/blog.css';
@@ -21,6 +22,7 @@ const postsByYear = groupPostsByYear(blogPosts);
   {postsByYear.map((group) => (
     <section class="blog-year">
       <h2 class="blog-year-title">{group.year}</h2>
+      <Hr level="year" />
       <ul class="blog-index">
         {group.posts.map((post) => (
           <li>
