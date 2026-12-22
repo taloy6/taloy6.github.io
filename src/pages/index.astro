@@ -2,13 +2,24 @@
 // src/pages/index.astro
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-
-const page = {
-  title: 'About Daniers',
-  description: 'You don’t have to understand me, just care about my words.',
-};
+import { meMeta, meSections } from '../data/me';
+import '../styles/pages/me.css';
 ---
 
-<SiteLayout {...page}>
-  <PageHeader />
+<SiteLayout title={meMeta.title} description={meMeta.description}>
+  <PageHeader {...meMeta} />
+
+  {meSections.map((section) => (
+    <section class="me-section">
+      <h2>{section.title}</h2>
+      <p>{section.body}</p>
+      {section.links.length > 0 && (
+        <ul>
+          {section.links.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
 </SiteLayout>

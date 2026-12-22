@@ -1,0 +1,17 @@
+.collapse {
+  margin: 0 0 1.5rem;
+}
+
+.collapse-summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.collapse-summary:focus-visible {
+  outline: 2px solid var(--GW-line-color);
+  outline-offset: 0.2em;
+}
+
+.collapse-content {
+  padding-top: 0.75em;
+}

@@ -1,9 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Hr from '../components/Hr.astro';
 import { listingPageMetadata } from '../data/page-meta';
-import { blogPosts } from '../data/posts';
 import '../styles/pages/blog.css';
 import { formatMonthDay, groupPostsByYear } from '../utils/post-groups';
 
@@ -12,6 +12,12 @@ const page = {
   description: 'Reverse-chronological index of my short-form writings (including off-site):',
   tags: ['Writing', 'Notes'],
 };
+
+const blogPosts = (await getCollection('blog')).map((post) => ({
+  title: post.data.title,
+  date: post.data.date,
+  href: `/blog/${post.id}`,
+}));
 
 const postsByYear = groupPostsByYear(blogPosts);
 ---

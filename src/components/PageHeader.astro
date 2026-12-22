@@ -11,7 +11,7 @@ interface Props {
   tags?: string[];
   description?: string;
   created?: string;
-  modified?: string;
+  modified?: string | null;
   metrics?: Metric[];
 }
 
@@ -32,14 +32,16 @@ const {
 <header class="page-head">
   <h1 class="page-title">{title}</h1>
 
-  <ul class="page-tags">
-    {tags.map((tag) => <li>{tag}</li>)}
-  </ul>
+  {tags.length > 0 && (
+    <ul class="page-tags">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  )}
 
   <p class="page-description">{description}</p>
 
   <p class="page-meta">
-    <span>{created} – {modified}</span>
+    <span>{created}{modified && ` – ${modified}`}</span>
 
     {metrics.map((m) => (
       <>

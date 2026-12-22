@@ -1,0 +1,18 @@
+.me-section {
+  max-width: 70ch;
+  margin: 0 auto 2rem;
+}
+
+.me-section h2 {
+  font-size: var(--GW-month-title-size);
+  margin: 0 0 0.6em;
+}
+
+.me-section p {
+  margin: 0;
+}
+
+.me-section ul {
+  margin: 0.75em 0 0;
+  padding-left: 1.25em;
+}
