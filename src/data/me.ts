@@ -1,6 +1,6 @@
 export const meMeta = {
   title: 'About Daniers',
-  description: 'Who am I online & what have I done?',
+  description: 'You don’t have to know me, you just need to care about my words.',
   tags: ['Writing', 'Security', 'Programming', 'Learning', 'Life'],
   created: '2026-12-19',
   modified: 'now',
@@ -14,7 +14,17 @@ export const meMeta = {
 export const meSections = [
   {
     title: 'Personal',
-    body: 'I am Daniers. This site is my public notebook: notes on security, programming, learning, and life — things I am still trying to understand.',
+    image: '/images/me-head/image.png',
+    body: [
+      'I am Daniers, This site is my public notebook ——',
+      'a place to share my thoughts, ideas, and research notes on various topics，',
+      'learning, and the parts of life that do not fit neatly into categories.',
+      'Most of what is here is unfinished, and  that is the point.',
+      'Aulus Gellius called his notes "a kind of literary storehouse"--',
+      'things jotted down without order, kept so they would not be forgotten. ',
+      'I think, I write, I record, everything is life.',
+      'If you want to know more about me, you can find me on the links to below.',
+    ].join(' '),
     links: [],
   },
   {
@@ -29,6 +39,9 @@ export const meSections = [
   {
     title: 'Contact',
     body: 'Email: ',
-    links: [{ label: 'daniers@tuta.io', href: 'mailto:daniers@tuta.io' }],
+    links: [
+      { label: 'daniers@tuta.io', href: 'mailto:daniers@tuta.io' },
+      { label: 'GitHub', href: 'https://github.com/taloy6' },
+    ],
   },
 ];

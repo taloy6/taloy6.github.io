@@ -4,30 +4,43 @@ import PageHeader from '../components/PageHeader.astro';
 import Hr from '../components/Hr.astro';
 import { meMeta, meSections } from '../data/me';
 import '../styles/pages/me.css';
+
 ---
 
 <SiteLayout title={meMeta.title} description={meMeta.description}>
   <PageHeader {...meMeta} />
-
   {meSections.map((section) => (
     <section class="me-section">
       <h2 class="me-section__title">{section.title}</h2>
       <Hr level="year" />
 
-      <p class="me-section__body">
-        {section.body}
-        {section.links.length > 0 && (
-          <>
-            {' '}
-            {section.links.map((link, i) => (
-              <>
-                <a class="me-link" href={link.href}>{link.label}</a>
-                {i < section.links.length - 1 ? ' · ' : ''}
-              </>
-            ))}
-          </>
+      <div class="me-section__content">
+        {section.image && (
+          <img 
+          class="me-section__photo" 
+          width="200" 
+          height="200"
+          src={section.image} 
+          alt={section.title} 
+          />
         )}
-      </p>
+
+        <p class="me-section__body">
+          {section.body}
+          {section.links.length > 0 && (
+            <>
+              {' '}
+              {section.links.map((link, i) => (
+                <>
+                  <a class="me-link" href={link.href}>{link.label}</a>
+                  {i < section.links.length - 1 ? ' · ' : ''}
+                </>
+              ))}
+            </>
+          )}
+        </p>
+
+     </div>
     </section>
   ))}
 </SiteLayout>

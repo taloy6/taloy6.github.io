@@ -12,8 +12,23 @@
   line-height: 1.2;
 }
 
+.me-section__content {
+  display: flex;            /* ✅ 修正拼写 */
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.me-section__photo {
+  width: 260px;
+  height: auto;
+  flex-shrink: 0;
+  display: block;
+}
+
 .me-section__body {
-  margin: 0.85rem 0 0;
+  flex: 1;                  /* ✅ 占满右侧剩余宽度 */
+  min-width: 0;             /* ✅ 防止长单词/长链接撑破 flex 容器 */
+  margin: 0;                /* ✅ 去掉上边距，和头像顶部对齐 */
   line-height: var(--GW-line-height);
   text-align: justify;
   hyphens: auto;
