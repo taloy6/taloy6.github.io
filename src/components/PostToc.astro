@@ -1,0 +1,120 @@
+---
+import '../styles/components/post-toc.css';
+
+interface Props {
+  headings: Array<{
+    depth: number;
+    slug: string;
+    text: string;
+  }>;
+}
+
+const { headings } = Astro.props;
+---
+
+<aside class="post-toc-sidebar">
+  <nav class="post-toc-nav" aria-label="Article contents">
+    <div class="post-toc-header">
+      <p class="post-toc-label">Contents</p>
+      <output class="post-reading-progress" data-reading-progress aria-label="Reading progress">
+        0.0%
+      </output>
+    </div>
+    <ol class="post-toc">
+      {headings.map((heading, index) => (
+        <li class:list={['post-toc-item', { 'post-toc-item--nested': heading.depth === 3 }]}>
+          <a
+            class:list={['post-toc-link', { 'is-current': index === 0 }]}
+            href={`#${heading.slug}`}
+            aria-current={index === 0 ? 'location' : undefined}
+            data-post-toc-link
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</aside>
+
+<details class="post-toc-mobile" data-mobile-toc>
+  <summary
+    class="post-toc-mobile-trigger"
+    aria-label="Toggle article contents"
+    aria-keyshortcuts="ArrowUp ArrowDown Home End"
+  >
+    <span class="post-toc-mobile-indicator">
+      <svg
+        class="post-toc-mobile-ring"
+        viewBox="0 0 44 44"
+        aria-hidden="true"
+      >
+        <circle class="post-toc-mobile-ring-track" cx="22" cy="22" r="19" pathLength="100"></circle>
+        <circle
+          class="post-toc-mobile-ring-progress"
+          cx="22"
+          cy="22"
+          r="19"
+          pathLength="100"
+          stroke-dasharray="100"
+          stroke-dashoffset="100"
+          data-reading-progress-ring
+        ></circle>
+      </svg>
+      <svg
+        class="post-toc-mobile-open-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m9 5 7 7-7 7"></path>
+      </svg>
+      <svg
+        class="post-toc-mobile-close-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+      <output class="post-toc-mobile-progress" data-reading-progress aria-label="Reading progress">
+        0.0%
+      </output>
+    </span>
+  </summary>
+  <button
+    class="post-toc-mobile-backdrop"
+    type="button"
+    aria-label="Close article contents"
+    data-close-mobile-toc
+  ></button>
+  <nav class="post-toc-mobile-panel" aria-label="Article contents">
+    <div class="post-toc-header">
+      <p class="post-toc-label">Contents</p>
+      <output class="post-reading-progress" data-reading-progress aria-label="Reading progress">
+        0.0%
+      </output>
+    </div>
+    <ol class="post-toc">
+      {headings.map((heading, index) => (
+        <li class:list={['post-toc-item', { 'post-toc-item--nested': heading.depth === 3 }]}>
+          <a
+            class:list={['post-toc-link', { 'is-current': index === 0 }]}
+            href={`#${heading.slug}`}
+            aria-current={index === 0 ? 'location' : undefined}
+            data-post-toc-link
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</details>

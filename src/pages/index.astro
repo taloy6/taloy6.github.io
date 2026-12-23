@@ -9,8 +9,8 @@ import '../styles/pages/me.css';
 
 <SiteLayout title={meMeta.title} description={meMeta.description}>
   <PageHeader {...meMeta} />
-  {meSections.map((section) => (
-    <section class="me-section">
+  {meSections.map((section, index) => (
+    <section class:list={['me-section',index===0 && 'me-section--personal']}>
       <h2 class="me-section__title">{section.title}</h2>
       <Hr level="year" />
 
@@ -25,20 +25,29 @@ import '../styles/pages/me.css';
           />
         )}
 
-        <p class="me-section__body">
-          {section.body}
-          {section.links.length > 0 && (
-            <>
-              {' '}
-              {section.links.map((link, i) => (
-                <>
-                  <a class="me-link" href={link.href}>{link.label}</a>
-                  {i < section.links.length - 1 ? ' · ' : ''}
-                </>
-              ))}
-            </>
-          )}
-        </p>
+        {section.contactMethods ? (
+          section.contactMethods.map((method) => (
+            <p class="me-section__body">
+              {method.introduction}{' '}
+              <a class="me-link" href={method.link.href}>{method.link.label}</a>
+            </p>
+          ))
+        ) : (
+          <p class="me-section__body">
+            {section.body}
+            {section.links?.length ? (
+              <>
+                {' '}
+                {section.links.map((link, i) => (
+                  <>
+                    <a class="me-link" href={link.href}>{link.label}</a>
+                    {i < (section.links?.length ?? 0) - 1 ? ' · ' : ''}
+                  </>
+                ))}
+              </>
+            ) : null}
+          </p>
+        )}
 
      </div>
     </section>

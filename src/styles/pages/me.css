@@ -2,40 +2,44 @@
   margin: 2.5rem 0;
 }
 
+.me-section--personal .me-section__title {
+  text-align: right;
+}
+
 .me-section__title {
   font-family: "Source Serif 4", Georgia, serif;
   font-size: var(--GW-year-title-size);
   font-weight: 400;
-  text-align: right;
+  text-align: left;
   margin: 0;
   padding-bottom: 0.15rem;
   line-height: 1.2;
 }
 
 .me-section__content {
-  display: flex;            /* ✅ 修正拼写 */
+  display: flow-root;
+  /*
   align-items: flex-start;
   gap: 24px;
+  */
 }
 
 .me-section__photo {
-  width: 260px;
+  float: left;
+  width: min(260px, 42%);
   height: auto;
-  flex-shrink: 0;
-  display: block;
+  margin: 0 1.25rem 0.75rem 0;
 }
 
 .me-section__body {
-  flex: 1;                  /* ✅ 占满右侧剩余宽度 */
-  min-width: 0;             /* ✅ 防止长单词/长链接撑破 flex 容器 */
-  margin: 0;                /* ✅ 去掉上边距，和头像顶部对齐 */
+  margin: 1rem 0 0 0;
   line-height: var(--GW-line-height);
   text-align: justify;
   hyphens: auto;
 }
 
 .me-link {
-  color: var(--GW-text-color, #000);
+  color: var(--GW-text-color);
   text-decoration: underline;
   text-decoration-style: dotted;
   text-underline-offset: 0.15em;
@@ -43,4 +47,11 @@
 
 .me-link:hover {
   text-decoration-style: solid;
+}
+
+@media (max-width: 600px) {
+  .me-section__photo {
+    width: 38%;
+    margin-right: 0.9rem;
+  }
 }
