@@ -1,12 +1,12 @@
 ---
 // @file src/pages/en/blog/index.astro
 // @description English essay index grouped by topic.
-import { getCollection } from 'astro:content';
 import Hr from '../../../components/Hr.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { listingPageMetadata } from '../../../data/page-meta';
-import { getContentHref, getContentLocale } from '../../../utils/content-paths';
+import { getContentHref } from '../../../utils/content-paths';
+import { getContentCollection } from '../../../utils/content';
 import { groupEntriesByFirstPathSegment } from '../../../utils/content-groups';
 import { formatMonthDay } from '../../../utils/post-groups';
 import '../../../styles/pages/blog.css';
@@ -16,9 +16,7 @@ const page = {
   description: 'Essays organized by topic.',
   tags: ['Writing', 'Essays'],
 };
-const essays = (await getCollection('essays')).filter(
-  (essay) => getContentLocale(essay.id) === 'en',
-);
+const essays = await getContentCollection('essays');
 const essaysByTopic = groupEntriesByFirstPathSegment(essays);
 ---
 

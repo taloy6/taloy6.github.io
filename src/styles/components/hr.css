@@ -28,13 +28,3 @@
   border-top-style: dotted;
   opacity: 0.7;
 }
-
-/* TODO: Add a sun/moon/star SVG icon when decorative hr icons are enabled. */
-.gw-hr::after {
-  content: "";
-  display: block;
-  text-align: center;
-  opacity: 0;
-  width: var(--GW-hr-icon-size);
-  height: var(--GW-hr-icon-size);
-}

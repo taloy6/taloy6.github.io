@@ -28,13 +28,14 @@ function isValidDate(value) {
 async function createPost() {
   const layout = layouts[collection];
   if (!layout || !['zh', 'en'].includes(locale)) {
-    fail('Usage: npm run new:essay|new:note -- <zh|en> <topic|project> <slug>; new:diary takes <zh|en> <YYYY-MM-DD>.');
+    fail(
+      'Usage: npm run new:essay|new:note -- <zh|en> <topic|project> <slug>; new:diary takes <zh|en> <YYYY-MM-DD>.',
+    );
     return;
   }
 
   let relativePath;
   let frontmatter;
-  let heading;
 
   if (collection === 'diary') {
     const [date, ...extra] = parts;
@@ -43,18 +44,11 @@ async function createPost() {
       return;
     }
     const [year, month, day] = date.split('-');
-    relativePath = path.join('src/content', layout.directory, locale, year, `${month}-${day}.md`);
+    relativePath = path.join('src/content', layout.directory, year, `${month}-${day}-${locale}.md`);
     frontmatter = `date: "${date}"`;
-    heading = date;
   } else {
     const [group, slug, ...extra] = parts;
-    if (
-      !group ||
-      !isSlug(group) ||
-      !slug ||
-      !isSlug(slug) ||
-      extra.length
-    ) {
+    if (!group || !isSlug(group) || !slug || !isSlug(slug) || extra.length) {
       fail(`Usage: npm run new:${collection} -- <zh|en> <${layout.grouping}> <slug>.`);
       return;
     }
@@ -62,14 +56,13 @@ async function createPost() {
       .split('-')
       .map((word) => `${word[0].toUpperCase()}${word.slice(1)}`)
       .join(' ');
-    relativePath = path.join('src/content', layout.directory, locale, group, `${slug}.md`);
+    relativePath = path.join('src/content', layout.directory, group, `${slug}-${locale}.md`);
     frontmatter = `title: "${title}"\ndate: "${new Date().toISOString().slice(0, 10)}"`;
-    heading = title;
   }
 
   const filePath = path.resolve(relativePath);
   await mkdir(path.dirname(filePath), { recursive: true });
-  const contents = `---\n${frontmatter}\n---\n\n# ${heading}\n\n`;
+  const contents = `---\n${frontmatter}\n---\n\n`;
 
   try {
     await writeFile(filePath, contents, { flag: 'wx' });

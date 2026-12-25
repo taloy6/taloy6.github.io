@@ -1,11 +1,12 @@
 /*
  * @file src/styles/pages/post.css
- * @description 文章详情页专属样式；定义正文版心、首字下沉、目录布局和代码排版。
+ * @description 文章详情页专属样式；按语言排版正文、引用、图片、代码块和公式。
  */
 .post-content {
+  display: flow-root;
   max-width: 72ch;
   margin: 0 auto 2rem;
-  line-height: 1.6;
+  text-indent: 0;
 }
 
 .post-layout--with-toc {
@@ -13,19 +14,86 @@
 }
 
 .page-head .page-title {
-  font-size: clamp(2rem, 4.5vw, 2.6rem);
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: normal;
   text-transform: none;
 }
 
+:lang(en) .post-content,
+:lang(en) .page-head .page-title {
+  font-family: var(--GW-post-english-font);
+}
+
+:lang(zh-Hans) .post-content,
+:lang(zh-Hans) .page-head .page-title {
+  font-family: var(--GW-post-chinese-font);
+}
+
+:lang(en) .post-content {
+  max-width: none;
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums;
+}
+
+@media (max-width: 1199px) {
+  :lang(en) .post-content {
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 999px) {
+  :lang(en) .post-content {
+    line-height: 1.5;
+  }
+}
+
+:lang(zh-Hans) .post-content {
+  line-height: 1.7;
+}
+
 .post-content p {
-  margin: 0 0 1em;
+  margin: 0 0 0.9em;
+  text-indent: 0;
+  text-align-last: left;
+}
+
+:lang(en) .post-content p {
   text-align: justify;
+  text-align-last: auto;
+  -webkit-hyphens: auto;
   hyphens: auto;
 }
 
-.post-content > p:first-of-type::first-letter {
+:lang(en) .post-content > p {
+  margin: 0;
+  text-indent: 1.75em;
+}
+
+@media (min-width: 650px) {
+  :lang(en) .post-content > p {
+    text-indent: 2.5em;
+  }
+}
+
+:lang(en) .post-content > p:first-of-type::first-line {
+  font-variant-caps: small-caps;
+}
+
+:lang(en) .post-content > p:first-of-type,
+:lang(en) .post-content > h2 + p,
+:lang(en) .post-content > h3 + p,
+:lang(en) .post-content > h4 + p,
+:lang(en) .post-content > blockquote + p,
+:lang(en) .post-content > figure + p,
+:lang(en) .post-content > ul + p,
+:lang(en) .post-content > ol + p,
+:lang(en) .post-content > pre + p,
+:lang(en) .post-content > table + p,
+:lang(en) .post-content > hr + p {
+  text-indent: 0;
+}
+
+:lang(en) .post-content > p:first-of-type::first-letter {
   float: left;
   margin: 0.07em 0.08em 0 0;
   font-size: var(--GW-drop-cap-size);
@@ -33,28 +101,288 @@
   line-height: 0.8;
 }
 
+:lang(zh-Hans) .post-content p {
+  margin-bottom: 1em;
+  text-align: left;
+  hyphens: manual;
+}
+
 .post-content h2,
-.post-content h3 {
+.post-content h3,
+.post-content h4 {
   line-height: 1.25;
   margin: 1.6em 0 0.5em;
+  scroll-margin-top: 1rem;
+  clear: both;
+}
+
+:lang(zh-Hans) .post-content h2 {
+  font-size: 1.6rem;
+}
+
+:lang(zh-Hans) .post-content h3 {
+  font-size: 1.25rem;
+}
+
+:lang(en) .post-content h2,
+:lang(en) .post-content h3,
+:lang(en) .post-content h4 {
+  line-height: 1;
+}
+
+:lang(en) .post-content h2 {
+  text-transform: uppercase;
+  font-size: 1.4em;
+  padding: 0 calc(0.75 * var(--GW-body-text-font-size)) 0.05em 0;
+  border-bottom: 1px dotted var(--GW-h2-border-color);
+}
+
+:lang(en) .post-content h3 {
+  font-size: 1.35em;
+  font-weight: bold;
+}
+
+:lang(en) .post-content h4 {
+  font-size: 1.2em;
+}
+
+:lang(en) .page-head .page-title {
+  font-size: 2.5em;
+  font-weight: 600;
+  font-variant-caps: small-caps;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  text-wrap: balance;
+  text-transform: none;
+}
+
+:lang(zh-Hans) .page-head .page-title {
+  font-size: clamp(2rem, 4.2vw, 2.4rem);
 }
 
 .post-content a {
-  color: inherit;
+  color: var(--GW-body-color);
   text-decoration: underline;
+  text-decoration-style: dotted;
   text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
 }
 
-.post-content blockquote {
-  margin: 1.5em 0;
-  padding-left: 1em;
-  border-left: var(--GW-line-width) solid var(--GW-line-color);
+.post-content a:hover {
+  text-decoration-style: solid;
+}
+
+.post-content > blockquote {
+  position: relative;
+  display: flow-root;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.75em auto;
+  padding: 0.75em 2.5em;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  font-size: 1em;
+  line-height: 1.75;
+}
+
+.post-content > blockquote::before,
+.post-content > blockquote::after {
+  position: absolute;
+  display: block;
+  font-size: 2.5em;
+  line-height: 1.6;
+  color: var(--GW-epigraph-quotation-mark-color);
+  font-style: normal;
+  pointer-events: none;
+}
+
+.post-content > blockquote::before {
+  content: "\201C";
+  top: -0.26em;
+  left: 0;
+}
+
+.post-content > blockquote::after {
+  content: "\201D";
+  right: 0;
+  bottom: -0.82em;
+}
+
+:lang(en) .post-content > blockquote {
+  font-family: var(--GW-post-english-quote-font);
+}
+
+:lang(zh-Hans) .post-content > blockquote {
+  font-family: var(--GW-post-chinese-quote-font);
+  line-height: 1.8;
+}
+
+.post-content > blockquote p {
+  margin: 0;
+  font-size: inherit;
   font-style: italic;
+}
+
+.post-content > blockquote p em {
+  font-style: normal;
+  margin: 0 0 0 0.125em;
+}
+
+.post-content > blockquote .attribution {
+  font-size: 0.875em;
+  font-style: normal;
+  text-align: right;
+  text-align-last: right;
+}
+
+.post-content > blockquote .attribution em {
+  font-style: italic;
+  margin: 0;
 }
 
 .post-content ul,
 .post-content ol {
   padding-left: 1.5em;
+}
+
+.post-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.post-content p > img {
+  margin: 1.25em auto;
+}
+
+.post-content figure {
+  display: flow-root;
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+.post-content figure img {
+  margin: 0 auto;
+}
+
+.post-content figure figcaption {
+  margin-top: 0.5em;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+.post-content .post-figure--float-left,
+.post-content .post-figure--float-right {
+  width: min(40%, 18rem);
+  margin-top: 0.25em;
+  margin-bottom: 0.75em;
+}
+
+.post-content .post-figure--float-left {
+  float: left;
+  margin-right: 1.25em;
+  margin-left: 0;
+}
+
+.post-content .post-figure--float-right {
+  float: right;
+  margin-right: 0;
+  margin-left: 1.25em;
+}
+
+.post-content pre {
+  position: relative;
+  box-sizing: border-box;
+  width: 96%;
+  max-width: 100%;
+  margin: 1em auto;
+  padding: 1em 3.25em 1em 1em;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: inherit;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+
+.post-content pre code {
+  display: block;
+  padding: 0;
+  background: transparent !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.post-content :not(pre) > code {
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.post-code-copy {
+  position: absolute;
+  top: 0.35em;
+  right: 0.35em;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: var(--GW-background-color);
+  color: var(--GW-muted-color);
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 120ms ease, color 120ms ease;
+}
+
+.post-code-copy svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.post-code-copy:hover,
+.post-code-copy[data-state="copied"] {
+  color: var(--GW-body-color);
+}
+
+.post-content pre:hover .post-code-copy,
+.post-content pre:focus-within .post-code-copy,
+.post-code-copy:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.post-code-copy:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.post-content .katex-display {
+  max-width: 100%;
+  margin: 1.75em 0;
+  padding-block: 0.25em;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.post-content table {
+  display: block;
+  max-width: 100%;
+  margin: 1.25em 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.post-content th,
+.post-content td {
+  padding: 0.35em 0.65em;
+  border: 1px solid var(--GW-line-color);
+  text-align: left;
 }
 
 .post-backlinks {
@@ -73,11 +401,6 @@
   font-size: 0.9em;
 }
 
-.post-content h2,
-.post-content h3 {
-  scroll-margin-top: 1rem;
-}
-
 .post-return {
   margin-top: 3em;
 }
@@ -93,6 +416,13 @@
     transform: translateX(-50%);
   }
 
+  :lang(en) .post-layout--with-toc {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, calc(var(--GW-body-max-width) - 2 * var(--GW-body-side-padding)))
+      minmax(0, 1fr);
+  }
+
   .post-layout--with-toc .post-content {
     grid-column: 2;
     grid-row: 1;
@@ -104,16 +434,64 @@
   }
 }
 
+@media (hover: none) {
+  .post-code-copy {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
 @media (max-width: 649px) {
-  .post-content {
-    line-height: 1.55;
+  :lang(en) .post-content {
+    line-height: 1.45;
   }
 
-  .post-content > p:first-of-type::first-letter {
+  :lang(en) .page-head .page-title {
+    font-size: 2em;
+  }
+
+  :lang(en) .post-content > p:first-of-type::first-letter {
     float: none;
     margin: 0;
     font-size: inherit;
     font-weight: inherit;
     line-height: inherit;
+  }
+
+  :lang(zh-Hans) .post-content {
+    line-height: 1.65;
+  }
+
+  .post-content .post-figure--float-left,
+  .post-content .post-figure--float-right {
+    float: none;
+    width: auto;
+    max-width: 100%;
+    margin: 1.25em auto;
+  }
+
+  .post-content pre {
+    width: 100%;
+    padding-right: 3em;
+  }
+
+  .post-content > blockquote {
+    margin: 1.5em auto;
+    padding: 1.5em 0.75em;
+    font-size: 0.95em;
+  }
+
+  .post-content > blockquote::before,
+  .post-content > blockquote::after {
+    line-height: 1.45;
+  }
+
+  .post-content > blockquote::before {
+    top: -0.3em;
+  }
+
+  .post-content > blockquote::after {
+    bottom: -0.8em;
   }
 }

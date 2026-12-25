@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">四柱柱状图</title>
+  <desc id="desc">浅色方底上的四根柱子，从左到右依次增高。</desc>
+  <rect width="200" height="200" rx="16" fill="#f7f3ea" stroke="#333" stroke-width="2"/>
+  <g fill="#333">
+    <rect x="34" y="128" width="24" height="42" rx="3"/>
+    <rect x="74" y="102" width="24" height="68" rx="3"/>
+    <rect x="114" y="76" width="24" height="94" rx="3"/>
+    <rect x="154" y="48" width="24" height="122" rx="3"/>
+  </g>
+  <line x1="24" y1="172" x2="184" y2="172" stroke="#a44732" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -10,9 +10,8 @@ interface Props {
   name: SymbolName;
   size?: string;
   class?: string;
-  label?: string;
 }
-const { name, size = '1em', class: className = '', label } = Astro.props;
+const { name, size = '1em', class: className = '' } = Astro.props;
 
 const map = {
   'level-1': 'level-1-asterisk.svg',
@@ -21,8 +20,8 @@ const map = {
 
 <img
   src={`/images/symbols/${map[name]}`}
-  alt={label ?? ''}
-  aria-hidden={label ? undefined : 'true'}
+  alt=""
+  aria-hidden="true"
   class={`symbol ${className}`}
   style={`width:${size}; height:${size};`}
 />

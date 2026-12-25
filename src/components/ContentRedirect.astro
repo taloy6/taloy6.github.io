@@ -1,0 +1,24 @@
+---
+// @file src/components/ContentRedirect.astro
+// @description Static fallback that forwards a legacy default-language URL to its English route.
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+const canonicalUrl = new URL(href, Astro.site ?? Astro.url);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${href}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>Page moved</title>
+  </head>
+  <body>
+    <p>This page has moved. <a href={href}>Continue to the English version</a>.</p>
+  </body>
+</html>

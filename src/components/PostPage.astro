@@ -1,17 +1,17 @@
 ---
 // @file src/components/PostPage.astro
-// @description Shared localized detail-page template for essays, notes, and diary entries.
+// @description 共享文章详情页模板，用于 essays、notes 和 diary。
 import { render } from 'astro:content';
 import Collapse from './Collapse.astro';
+import CodeCopyIsland from '../islands/CodeCopyIsland';
 import PageHeader from './PageHeader.astro';
 import PostToc from './PostToc.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { en } from '../i18n/en';
-import { zh } from '../i18n/zh';
 import type { ContentEntry } from '../utils/content-paths';
 import type { Locale } from '../utils/locale';
 import type { Backlink } from '../utils/backlinks';
 import '../styles/pages/post.css';
+import 'katex/dist/katex.min.css';
 
 interface Props {
   post: ContentEntry;
@@ -25,8 +25,29 @@ const { Content, headings } = await render(post);
 const tocHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3);
 const { date, description, tags } = post.data;
 const title = post.data.title ?? date;
-const messages = locale === 'en' ? en : zh;
 const pageDescription = description ?? `${title} — Daniers.`;
+const labels =
+  locale === 'en'
+    ? {
+        contents: 'Contents',
+        backlinks: 'Backlinks',
+        backToEssays: 'Back to Essays',
+        backToNotes: 'Back to Library',
+        backToDiary: "Back to What's New",
+        copyCode: 'Copy code',
+        copiedCode: 'Copied to clipboard',
+        copyCodeFailed: 'Copy failed; select the code to copy it manually',
+      }
+    : {
+        contents: '目录',
+        backlinks: '反向链接',
+        backToEssays: '返回随笔',
+        backToNotes: '返回资料库',
+        backToDiary: '返回最新动态',
+        copyCode: '复制代码',
+        copiedCode: '已复制到剪贴板',
+        copyCodeFailed: '复制失败，请手动选择代码复制',
+      };
 const backHref =
   post.collection === 'essays'
     ? locale === 'en'
@@ -37,10 +58,10 @@ const backHref =
       : '/library';
 const backLabel =
   post.collection === 'essays'
-    ? messages.backToEssays
+    ? labels.backToEssays
     : post.collection === 'diary'
-      ? messages.backToDiary
-      : messages.backToNotes;
+      ? labels.backToDiary
+      : labels.backToNotes;
 ---
 
 <SiteLayout
@@ -62,11 +83,17 @@ const backLabel =
     class:list={['post-layout', { 'post-layout--with-toc': tocHeadings.length > 0 }]}
     data-post-layout
   >
-    {tocHeadings.length > 0 && <PostToc headings={tocHeadings} label={messages.contents} />}
+    {tocHeadings.length > 0 && <PostToc headings={tocHeadings} label={labels.contents} />}
     <article class="post-content" data-post-content>
       <Content />
+      <CodeCopyIsland
+        copyLabel={labels.copyCode}
+        copiedLabel={labels.copiedCode}
+        failedLabel={labels.copyCodeFailed}
+        client:load
+      />
       {backlinks.length > 0 && (
-        <Collapse summary={`${messages.backlinks} (${backlinks.length})`}>
+        <Collapse summary={`${labels.backlinks} (${backlinks.length})`}>
           <ul class="post-backlinks">
             {backlinks.map((backlink) => (
               <li>

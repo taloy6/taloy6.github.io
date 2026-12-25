@@ -63,18 +63,3 @@
   font-weight: 600;
   color: var(--GW-body-color);
 }
-
-.page-aux {
-  margin: 0;
-  font-size: 1.05rem;
-  color: var(--GW-body-color);
-}
-
-.page-aux a {
-  color: var(--GW-body-color);
-  text-decoration: underline;
-}
-
-.page-aux a:hover {
-  text-decoration: none;
-}

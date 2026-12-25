@@ -11,16 +11,18 @@ export type ContentEntry =
   | CollectionEntry<'notes'>
   | CollectionEntry<'diary'>;
 
+function getContentIdLocale(id: string): Locale | undefined {
+  const filename = id.split('/').at(-1) ?? '';
+  const suffix = filename.match(/-(zh|en)$/)?.[1];
+  return suffix === 'zh' || suffix === 'en' ? suffix : undefined;
+}
+
 export function getContentLocale(id: string): Locale {
-  const firstSegment = id.split('/')[0];
-  return firstSegment === 'en' ? 'en' : 'zh';
+  return getContentIdLocale(id) ?? 'zh';
 }
 
 export function getLocalizedContentId(id: string): string {
-  const [firstSegment, ...remainingSegments] = id.split('/');
-  return firstSegment === 'en' || firstSegment === 'zh'
-    ? remainingSegments.join('/')
-    : id;
+  return id.replace(/-(?:zh|en)$/, '');
 }
 
 export function getContentHref(collection: ContentCollection, id: string): string {
@@ -40,12 +42,15 @@ export function getAlternateContentHref(
   entries: readonly ContentEntry[],
 ): string | undefined {
   const { translationKey } = entry.data;
-  if (!translationKey) return undefined;
+  const localizedId = getLocalizedContentId(entry.id);
 
   const alternate = entries.find(
     (candidate) =>
       candidate.collection === entry.collection &&
-      candidate.data.translationKey === translationKey &&
+      candidate.id !== entry.id &&
+      (translationKey
+        ? candidate.data.translationKey === translationKey
+        : getLocalizedContentId(candidate.id) === localizedId) &&
       getContentLocale(candidate.id) !== getContentLocale(entry.id),
   );
 

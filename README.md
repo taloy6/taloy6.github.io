@@ -46,9 +46,9 @@ src/
 │   ├── Symbol.astro           # 可重复使用的符号图片
 │   └── Topbar.astro           # 顶部导航
 ├── content/
-│   ├── essays/<lang>/<topic>/<slug>.md
-│   ├── notes/<lang>/<project>/<slug>.md
-│   └── diary/<lang>/YYYY/MM-DD.md
+│   ├── essays/<topic>/<slug>-<lang>.md
+│   ├── notes/<project>/<slug>-<lang>.md
+│   └── diary/YYYY/MM-DD-<lang>.md
 ├── content.config.ts          # 内容集合 schema 与加载器
 ├── data/
 │   ├── me.ts                 # 首页元信息与介绍分区
@@ -60,7 +60,6 @@ src/
 │   └── SiteLayout.astro       # 共用 HTML 外壳、head、导航和主内容区
 ├── islands/                   # Preact 交互 Island（主题切换、文章目录）
 ├── pages/                     # Astro 文件路由
-├── i18n/                      # 中英文界面文案
 ├── styles/
 │   ├── components/            # 组件样式（含 collapse.css）
 │   ├── pages/                 # 页面专属样式
@@ -69,12 +68,15 @@ src/
 └── utils/
     ├── content-paths.ts       # locale、canonical content URL、译文 URL
     ├── content-page-paths.ts  # 本地化详情页静态路径和反向链接
+    ├── content-groups.ts      # 内容分组
+    ├── backlinks.ts           # 反向链接索引
     └── post-groups.ts         # 文章排序、日期分组和日期显示
 scripts/
 ├── new-post.mjs               # 创建 essays、notes、diary 的 Markdown 骨架
 └── check-content.mjs          # 检查内容路径、图片目录和译文标识
 public/
 ├── fonts/                     # 自托管字体
+├── images/zh/essays/          # 中文随笔图片资源
 ├── images/library/            # Library 页面使用的原创线描插画
 └── images/symbols/            # 列表和页脚符号
 ```
@@ -89,7 +91,7 @@ public/
 
 ### 添加随笔和笔记
 
-随笔放在 `src/content/essays/<lang>/<topic>/<slug>.md`，笔记放在 `src/content/notes/<lang>/<project>/<slug>.md`。语言目录为 `zh` 或 `en`；中文路由无语言前缀，英文路由使用 `/en/`。Frontmatter 使用 `title`、带引号的 `date`（`YYYY-MM-DD`），并可选提供 `description`、`tags` 和跨语言一致的 `translationKey`：
+随笔放在 `src/content/essays/<topic>/<slug>-<lang>.md`，笔记放在 `src/content/notes/<project>/<slug>-<lang>.md`。文件名以 `-zh.md` 或 `-en.md` 标识语言；同一篇文章的语言版本使用相同基名并放在同一个主题/项目目录。中文路由无语言前缀，英文路由使用 `/en/`。Frontmatter 使用 `title`、带引号的 `date`（`YYYY-MM-DD`），并可选提供 `description`、`tags` 和跨语言一致的 `translationKey`：
 
 ```md
 ---
@@ -103,7 +105,7 @@ tags:
 文章正文……
 ```
 
-随笔示例路径 `src/content/essays/en/tech/my-essay.md` 会生成 `/en/blog/tech/my-essay/`，并出现在 `/en/blog` 索引中；中文随笔进入 `/blog`。笔记同理按项目分组并归档到 Library。文章页的折叠目录会根据 Markdown 的二、三级标题自动生成。站内文章链接会在构建时生成反向链接及上下文。桌面端文章首段启用首字下沉，移动端自动关闭。集合 schema 定义在 `src/content.config.ts`。
+例如 `src/content/essays/tech/my-essay-en.md` 会生成 `/en/blog/tech/my-essay/`，`my-essay-zh.md` 则生成 `/blog/tech/my-essay/`；同基名文件会自动互相提供语言切换链接，也可用 `translationKey` 关联不同基名。笔记同理按项目分组并归档到 Library。文章页的折叠目录会根据 Markdown 的二、三级标题自动生成。站内文章链接会在构建时生成反向链接及上下文。桌面端文章首段启用首字下沉，移动端自动关闭。集合 schema 定义在 `src/content.config.ts`。
 
 使用脚手架创建内容：
 
@@ -115,7 +117,7 @@ npm run new:diary -- zh 2026-12-23
 
 ### 添加日记
 
-日记放在 `src/content/diary/<lang>/YYYY/MM-DD.md`，`date` 必须与日期一致。`title` 可省略；省略时详情页标题使用日期。日记在 `/new` 按日期展示，在 `/library` 归档中按年份查阅；中文详情页路由为 `/diary/YYYY/MM-DD`，英文使用 `/en/diary/YYYY/MM-DD`。
+日记放在 `src/content/diary/YYYY/MM-DD-<lang>.md`，`date` 必须与日期一致。`title` 可省略；省略时详情页标题使用日期。日记在 `/new` 按日期展示，在 `/library` 归档中按年份查阅；中文详情页路由为 `/diary/YYYY/MM-DD`，英文使用 `/en/diary/YYYY/MM-DD`。
 
 ```md
 ---
@@ -125,7 +127,7 @@ date: "2026-12-23"
 当天的记录……
 ```
 
-`/new` 页面显示的更新仍在 `src/data/posts.ts` 的 `changelogPosts` 中维护，并按年份、月份分组。只有存在对应随笔详情页的更新才会显示为链接；详情页尚未创建时保留为普通文字，避免死链。新增随笔按所属语言放入 `src/content/essays/<lang>/<topic>/<slug>.md`。
+`/new` 页面显示的更新仍在 `src/data/posts.ts` 的 `changelogPosts` 中维护，并按年份、月份分组。只有存在对应随笔详情页的更新才会显示为链接；详情页尚未创建时保留为普通文字，避免死链。新增随笔按所属语言放入 `src/content/essays/<topic>/<slug>-<lang>.md`。
 
 ### 添加学习档案分类
 

@@ -1,7 +1,6 @@
 ---
 // @file src/pages/library.astro
 // @description Library 页面；展示主题分类卡片与 essays、notes、diary 内容归档。
-import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import LibraryCard from '../components/LibraryCard.astro';
@@ -11,6 +10,7 @@ import '../styles/pages/library.css';
 import { formatMonthDay } from '../utils/post-groups';
 import { groupEntriesByFirstPathSegment } from '../utils/content-groups';
 import { getContentHref, type ContentCollection } from '../utils/content-paths';
+import { getContentCollection } from '../utils/content';
 
 const page = {
   title: 'The Library',
@@ -19,9 +19,9 @@ const page = {
 };
 
 const [essays, notes, diary] = await Promise.all([
-  getCollection('essays'),
-  getCollection('notes'),
-  getCollection('diary'),
+  getContentCollection('essays'),
+  getContentCollection('notes'),
+  getContentCollection('diary'),
 ]);
 
 const toArchiveEntry = (

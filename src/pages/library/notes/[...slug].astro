@@ -2,9 +2,25 @@
 // @file src/pages/library/notes/[...slug].astro
 // @description 默认中文笔记详情路由；由共享 PostPage 模板渲染内容。
 import PostPage from '../../../components/PostPage.astro';
+import ContentRedirect from '../../../components/ContentRedirect.astro';
 import { getLocalizedContentPaths } from '../../../utils/content-page-paths';
+
 export async function getStaticPaths() {
   return getLocalizedContentPaths('notes', 'zh');
 }
+
+const props = Astro.props;
 ---
-<PostPage {...Astro.props} />
+
+{
+  props.kind === 'redirect' ? (
+    <ContentRedirect href={props.redirectTo} />
+  ) : (
+    <PostPage
+      post={props.post}
+      locale={props.locale}
+      backlinks={props.backlinks}
+      alternateUrl={props.alternateUrl}
+    />
+  )
+}

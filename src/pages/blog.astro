@@ -1,7 +1,6 @@
 ---
 // @file src/pages/blog.astro
 // @description Blog 索引页；按主题分组展示 essays 内容集合。
-import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Hr from '../components/Hr.astro';
@@ -9,7 +8,8 @@ import { listingPageMetadata } from '../data/page-meta';
 import '../styles/pages/blog.css';
 import { formatMonthDay } from '../utils/post-groups';
 import { groupEntriesByFirstPathSegment } from '../utils/content-groups';
-import { getContentHref, getContentLocale } from '../utils/content-paths';
+import { getContentHref } from '../utils/content-paths';
+import { getContentCollection } from '../utils/content';
 
 const page = {
   title: 'Essays',
@@ -17,9 +17,7 @@ const page = {
   tags: ['Writing', 'Essays'],
 };
 
-const essays = (await getCollection('essays')).filter(
-  (essay) => getContentLocale(essay.id) === 'zh',
-);
+const essays = await getContentCollection('essays');
 const essaysByTopic = groupEntriesByFirstPathSegment(essays);
 ---
 

@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 
+import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const contentRoot = path.resolve('src/content');
+const publicRoot = path.resolve('public');
 const collectionNames = ['essays', 'notes', 'diary'];
 const errors = [];
 const translationLocales = new Map();
@@ -43,34 +45,38 @@ for (const collection of collectionNames) {
   for (const filePath of markdownFiles) {
     const relativePath = path.relative(contentRoot, filePath).split(path.sep).join('/');
     const segments = relativePath.split('/');
-    const locale = segments[1];
+    const filename = segments.at(-1) ?? '';
+    const localizedFilename = filename.match(/^(.+)-(zh|en)\.md$/);
+    const locale = localizedFilename?.[2];
     let validPath = false;
 
     if (collection === 'diary') {
       validPath =
-        segments.length === 4 &&
-        ['zh', 'en'].includes(locale) &&
-        /^\d{4}$/.test(segments[2]) &&
-        /^\d{2}-\d{2}\.md$/.test(segments[3]);
+        segments.length === 3 &&
+        locale !== undefined &&
+        /^\d{4}$/.test(segments[1]) &&
+        /^\d{2}-\d{2}$/.test(localizedFilename?.[1] ?? '');
       if (validPath) {
-        const [, month, day] = segments[3].match(/^(\d{2})-(\d{2})\.md$/);
-        const date = `${segments[2]}-${month}-${day}`;
+        const [, month, day] = localizedFilename[1].match(/^(\d{2})-(\d{2})$/);
+        const date = `${segments[1]}-${month}-${day}`;
         if (!isRealDate(date)) {
           errors.push(`${relativePath}: diary filename is not a real calendar date.`);
           validPath = false;
         }
       }
     } else {
-      const slug = segments.at(-1)?.replace(/\.md$/, '');
+      const slug = localizedFilename?.[1];
       validPath =
-        segments.length === 4 &&
-        ['zh', 'en'].includes(locale) &&
-        /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segments[2]) &&
+        segments.length === 3 &&
+        locale !== undefined &&
+        /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segments[1]) &&
         /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug ?? '');
     }
 
     if (!validPath) {
-      errors.push(`${relativePath}: path does not match the ${collection}/<zh|en>/... convention.`);
+      errors.push(
+        `${relativePath}: path must end in a kebab-case slug followed by -zh.md or -en.md.`,
+      );
       continue;
     }
 
@@ -82,12 +88,14 @@ for (const collection of collectionNames) {
     }
 
     if (collection === 'diary') {
-      const [, month, day] = segments[3].match(/^(\d{2})-(\d{2})\.md$/);
-      const expectedDate = `${segments[2]}-${month}-${day}`;
+      const [, month, day] = localizedFilename[1].match(/^(\d{2})-(\d{2})$/);
+      const expectedDate = `${segments[1]}-${month}-${day}`;
       const dateMatch = frontmatter.match(/^date:\s*(?:"([^"]+)"|'([^']+)'|([^\s#]+))\s*$/m);
       const contentDate = dateMatch?.[1] ?? dateMatch?.[2] ?? dateMatch?.[3];
       if (contentDate !== expectedDate) {
-        errors.push(`${relativePath}: frontmatter date must match the diary filename (${expectedDate}).`);
+        errors.push(
+          `${relativePath}: frontmatter date must match the diary filename (${expectedDate}).`,
+        );
       }
     }
 
@@ -99,26 +107,37 @@ for (const collection of collectionNames) {
       const pairKey = `${collection}:${translationKey}`;
       const locales = translationLocales.get(pairKey) ?? new Set();
       if (locales.has(locale)) {
-        errors.push(`${relativePath}: translationKey "${translationKey}" is duplicated for ${locale}.`);
+        errors.push(
+          `${relativePath}: translationKey "${translationKey}" is duplicated for ${locale}.`,
+        );
       }
       locales.add(locale);
       translationLocales.set(pairKey, locales);
     }
 
-    const imagePattern = /!\[[^\]]*\]\(([^)\s]+)(?:\s+["'][^)]*["'])?\)/g;
-    for (const match of source.matchAll(imagePattern)) {
-      const imagePath = match[1].split(/[?#]/, 1)[0];
+    const markdownImagePattern = /!\[[^\]]*\]\(([^)\s]+)(?:\s+["'][^)]*["'])?\)/g;
+    const htmlImagePattern = /<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
+    const imagePaths = [
+      ...[...source.matchAll(markdownImagePattern)].map((match) => match[1]),
+      ...[...source.matchAll(htmlImagePattern)].map((match) => match[1]),
+    ];
+    for (const rawImagePath of imagePaths) {
+      const imagePath = rawImagePath.split(/[?#]/, 1)[0];
       if (!imagePath.startsWith('/images/')) continue;
-      const expectedPrefix = `/images/${locale}/${collection}/${segments.at(-1).replace(/\.md$/, '')}/`;
+      const expectedPrefix = `/images/${locale}/${collection}/${localizedFilename[1]}/`;
       if (!imagePath.startsWith(expectedPrefix)) {
         errors.push(`${relativePath}: local image must be stored under ${expectedPrefix}`);
+      } else if (!existsSync(path.resolve(publicRoot, `.${imagePath}`))) {
+        errors.push(`${relativePath}: local image does not exist: ${imagePath}`);
       }
     }
   }
 }
 
 if (errors.length > 0) {
-  console.error(`Content validation failed (${errors.length} issue${errors.length === 1 ? '' : 's'}):`);
+  console.error(
+    `Content validation failed (${errors.length} issue${errors.length === 1 ? '' : 's'}):`,
+  );
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {

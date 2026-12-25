@@ -5,7 +5,7 @@
 /* Self-hosted font files used by the page styles. */
 @font-face {
   font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-latin-400-normal.woff2") format("woff2");
+  src: url("/fonts/source-serif-4/source-serif-4-text-regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -13,7 +13,7 @@
 
 @font-face {
   font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-latin-400-italic.woff2") format("woff2");
+  src: url("/fonts/source-serif-4/source-serif-4-text-italic.otf") format("opentype");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -21,7 +21,7 @@
 
 @font-face {
   font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+  src: url("/fonts/source-serif-4/source-serif-4-text-semibold.otf") format("opentype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -29,33 +29,57 @@
 
 @font-face {
   font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-latin-700-normal.woff2") format("woff2");
+  src: url("/fonts/source-serif-4/source-serif-4-text-semibold-italic.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4/source-serif-4-text-bold.otf") format("opentype");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4/source-serif-4-text-bold-italic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Source Sans 3";
-  src: url("/fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+  src: url("/fonts/source-sans-3/source-sans-3-latin-600-normal.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-latin-600-italic.woff2") format("woff2");
-  font-weight: 600;
-  font-style: italic;
+  font-family: "Source Han Serif SC";
+  src: url("/fonts/source-han-serif/source-han-serif-sc-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-latin-700-italic.woff2") format("woff2");
+  font-family: "Source Han Serif SC";
+  src: url("/fonts/source-han-serif/source-han-serif-sc-bold.woff2") format("woff2");
+  font-style: normal;
   font-weight: 700;
-  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LXGW WenKai Lite";
+  src: url("/fonts/lxgw-wenkai-lite/lxgw-wenkai-lite-light.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
   font-display: swap;
 }
 
@@ -68,6 +92,10 @@
   --GW-body-text-font-size: 20px;
   --GW-line-height: 1.55;
   --GW-drop-cap-size: 3.2em;
+  --GW-post-english-font: "Source Serif 4", Georgia, serif;
+  --GW-post-chinese-font: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
+  --GW-post-english-quote-font: "Source Serif 4", Georgia, serif;
+  --GW-post-chinese-quote-font: "LXGW WenKai Lite", "Source Han Serif SC", serif;
 
   /* Shared interface colors. */
   --GW-body-color: #000;
@@ -98,9 +126,12 @@
   --GW-post-kind-font-size: 0.72rem;
 
   --GW-symbol-size-l1: 0.85em;
-  --GW-line-width: 1px;
-  --GW-hr-icon-size: 1em;
+  --GW-line-width: 2px;
   --GW-line-color: #444;
+  --GW-h2-border-color: #888;
+
+  /* Gwern.net epigraph quotation marks. */
+  --GW-epigraph-quotation-mark-color: #808080;
 }
 
 @media (max-width: 649px) {
@@ -131,6 +162,8 @@
   --GW-inverse-color: #111;
   --GW-me-photo-filter: grayscale(1) invert(1);
   --GW-line-color: #aaa;
+  --GW-h2-border-color: #999;
+  --GW-epigraph-quotation-mark-color: #9f9f9f;
   --GW-card-background-color: #1b1b1b;
   --GW-card-text-color: #eee;
   --GW-card-subtle-color: #bdbdbd;
@@ -155,6 +188,8 @@
     --GW-inverse-color: #111;
     --GW-me-photo-filter: grayscale(1) invert(1);
     --GW-line-color: #aaa;
+    --GW-h2-border-color: #999;
+    --GW-epigraph-quotation-mark-color: #9f9f9f;
     --GW-card-background-color: #1b1b1b;
     --GW-card-text-color: #eee;
     --GW-card-subtle-color: #bdbdbd;

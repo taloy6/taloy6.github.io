@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">Markdown 内容转换流程</title>
+  <desc id="desc">从 Markdown 源文件经过 Astro 处理，最终生成静态页面的三步流程图。</desc>
+  <rect width="640" height="240" rx="12" fill="#faf8f2"/>
+  <g fill="#fff" stroke="#333" stroke-width="2">
+    <rect x="28" y="78" width="160" height="84" rx="10"/>
+    <rect x="240" y="78" width="160" height="84" rx="10"/>
+    <rect x="452" y="78" width="160" height="84" rx="10"/>
+  </g>
+  <g fill="#222" font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', serif" font-size="22" text-anchor="middle">
+    <text x="108" y="116">Markdown</text>
+    <text x="108" y="144">源文件</text>
+    <text x="320" y="116">Astro</text>
+    <text x="320" y="144">处理</text>
+    <text x="532" y="116">静态</text>
+    <text x="532" y="144">页面</text>
+  </g>
+  <g fill="none" stroke="#a44732" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M196 120h32"/>
+    <path d="M220 110l12 10-12 10"/>
+    <path d="M408 120h32"/>
+    <path d="M432 110l12 10-12 10"/>
+  </g>
+</svg>
