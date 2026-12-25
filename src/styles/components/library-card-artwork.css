@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/components/library-card-artwork.css
+ * @description Library 卡片插画样式；控制卡片网格、线描和主题滤镜。
+ */
 .library-card-artwork img {
   filter: var(--GW-card-artwork-filter);
 }

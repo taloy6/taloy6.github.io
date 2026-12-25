@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/components/page-header.css
+ * @description 页面标题组件样式；定义标题、标签、描述、日期和指标版式。
+ */
 .page-head {
   display: flex;
   flex-direction: column;

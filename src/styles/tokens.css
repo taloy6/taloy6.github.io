@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/tokens.css
+ * @description 全局设计令牌；集中维护字体、颜色、字号、行距和主题变量。
+ */
 /* Self-hosted font files used by the page styles. */
 @font-face {
   font-family: "Source Serif 4";
@@ -74,6 +78,7 @@
   --GW-strong-color: #111;
   --GW-link-decoration-color: #999;
   --GW-inverse-color: #fff;
+  --GW-me-photo-filter: none;
 
   /* Library card colors and artwork adapt to the active theme. */
   --GW-card-background-color: #fff;
@@ -93,8 +98,6 @@
   --GW-post-kind-font-size: 0.72rem;
 
   --GW-symbol-size-l1: 0.85em;
-  --GW-symbol-size-l2: 0.75em;
-  --GW-symbol-size-l3: 0.65em;
   --GW-line-width: 1px;
   --GW-hr-icon-size: 1em;
   --GW-line-color: #444;
@@ -109,8 +112,6 @@
     --GW-month-title-size: 1.15rem;
     --GW-index-entry-font-size: 1rem;
     --GW-symbol-size-l1: 0.8em;
-    --GW-symbol-size-l2: 0.7em;
-    --GW-symbol-size-l3: 0.6em;
   }
 }
 
@@ -128,6 +129,7 @@
   --GW-strong-color: #f2f2f2;
   --GW-link-decoration-color: #888;
   --GW-inverse-color: #111;
+  --GW-me-photo-filter: grayscale(1) invert(1);
   --GW-line-color: #aaa;
   --GW-card-background-color: #1b1b1b;
   --GW-card-text-color: #eee;
@@ -151,6 +153,7 @@
     --GW-strong-color: #f2f2f2;
     --GW-link-decoration-color: #888;
     --GW-inverse-color: #111;
+    --GW-me-photo-filter: grayscale(1) invert(1);
     --GW-line-color: #aaa;
     --GW-card-background-color: #1b1b1b;
     --GW-card-text-color: #eee;

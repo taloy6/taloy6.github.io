@@ -1,3 +1,7 @@
+/**
+ * @file src/utils/post-groups.ts
+ * @description 更新分组工具；按年月排序更新记录并格式化月份日期。
+ */
 import type { Post } from '../data/posts';
 
 const monthNames = [

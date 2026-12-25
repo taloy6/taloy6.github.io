@@ -1,3 +1,7 @@
+/**
+ * @file src/utils/content-groups.ts
+ * @description 内容分组工具；按首级路径将集合条目分组并按日期排序。
+ */
 interface DatedContent {
   id: string;
   data: {

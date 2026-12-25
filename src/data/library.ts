@@ -1,3 +1,7 @@
+/**
+ * @file src/data/library.ts
+ * @description Library 分类数据；集中维护卡片编号、主题、描述、插画与链接。
+ */
 export interface LibraryCategory {
   number: string;
   section: string;

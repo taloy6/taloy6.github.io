@@ -8,14 +8,12 @@
 
 - 部署仓库：https://github.com/taloy6/taloy6.github.io
 - 参考仓库：https://github.com/gwern/gwern.net
-
+- Astro-API参考： https://docs.astro.build/zh-cn/concepts/islands/
 ---
 
 ## 0. 铁律（每次任务必须遵守）
 
 1. **先读后改**：任何修改前，先读取相关文件与 `src/styles/tokens.css`，不得凭猜测写代码。
-2. **不破坏现状**：未经本文件明确授权，不得删除已有页面、数据、样式或依赖。
-3. **不引入新依赖**：除非任务明确要求且说明理由，否则只用 Astro 内置能力与现有依赖。
 4. **样式分层**：全局变量只进 `tokens.css`；组件样式进 `styles/components/`；页面样式进 `styles/pages/`；`global.css` 只放基础规则。
 5. **数据与视图分离**：页面不得硬编码大段内容；结构化内容放 `src/data/` 或 `src/content/`。
 6. **每步构建**：每完成一个子步骤必须运行 `npm run build`，失败则修复后再继续，不得跳过。
@@ -28,10 +26,7 @@
 
 ---
 
-## 1.待解决的问题
-
-1. ME页面实现gwern.net的相同视觉效果
-2. ME页面内容填写与规范化
-3. ME页面的链接再白天模式下可以正常看到，但是切换到黑夜模式，依旧是黑色，无法看到。
-4. 字体没有使用public/font下的字体
-5. 
+## 阶段1-引入Asreo组件与API，实现image加速与Islands交互
+要求：引入Asreo组件与API，优化本项目，用islands代替javascript
+附加要求：不改变当前网站的外观与文字内容
+权限：删除无用代码以及无用的文件，将冗余部分一一剔除。

@@ -55,6 +55,7 @@ src/
 │   └── posts.ts               # 更新记录数据
 ├── layouts/
 │   └── SiteLayout.astro       # 共用 HTML 外壳、head、导航和主内容区
+├── islands/                   # Preact 交互 Island（主题切换、文章目录）
 ├── pages/                     # Astro 文件路由
 ├── styles/
 │   ├── components/            # 组件样式（含 collapse.css）
@@ -66,8 +67,7 @@ src/
 public/
 ├── fonts/                     # 自托管字体
 ├── images/library/            # Library 页面使用的原创线描插画
-├── images/circl/              # 保留的圆环 SVG 资源（当前页面指标不再使用）
-└── images/symbols/            # 列表符号、外链、PDF、折叠图标
+└── images/symbols/            # 列表和页脚符号
 ```
 
 `public/` 中的文件会原样复制到站点根目录，因此代码里的 `/images/symbols/foo.svg` 对应 `public/images/symbols/foo.svg`。新增静态资源时，按用途放入相应目录并使用根路径引用。
@@ -136,7 +136,7 @@ import PageHeader from '../components/PageHeader.astro';
 
 - 导航项集中在 `src/data/navigation.ts`；顶栏固定为 ME、NEW、BLOG、LIBRARY，Notes 与 Diary 不作为顶级导航。
 - 用 `Symbol` 组件插入图标，例如 `<Symbol name="level-1" />`。可用名称见 `src/components/Symbol.astro` 的 `Props` 类型；需要读屏描述时传入 `label`。
-- `PageHeader` 的指标统一使用数字，通过 `metrics: [{ label, value }]` 配置；圆环 SVG 仍保留在 `public/images/circl/`，但页面不再引用。
+- `PageHeader` 的指标统一使用数字，通过 `metrics: [{ label, value }]` 配置。
 
 ## 样式约定
 

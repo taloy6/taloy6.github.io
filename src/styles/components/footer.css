@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/components/footer.css
+ * @description 页脚组件样式；定义波形装饰、悬停提示和回到顶部布局。
+ */
 .site-footer {
   max-width: var(--GW-body-max-width);
   margin: 0 auto;

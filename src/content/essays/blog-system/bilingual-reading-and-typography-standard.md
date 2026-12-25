@@ -1,4 +1,6 @@
 ---
+# @file src/content/essays/blog-system/bilingual-reading-and-typography-standard.md
+# @description 双语排版规范文章；说明中英文站点的切换、版式、引用和无障碍标准。
 title: "One website, two reading systems"
 date: "2026-12-23"
 description: "A web-first house style for English and Chinese editions, from language switching and typography to citations, images, and accessibility."

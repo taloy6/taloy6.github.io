@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/components/post-toc.css
+ * @description 文章目录组件样式；包含桌面目录、移动抽屉、进度环和手势状态。
+ */
 .post-toc-sidebar {
   position: sticky;
   top: 1rem;

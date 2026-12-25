@@ -1,4 +1,6 @@
 ---
+// @file src/pages/diary/[...slug].astro
+// @description 日记详情路由；依据 diary 内容集合动态生成单篇页面。
 import { getCollection, render } from 'astro:content';
 import Collapse from '../../components/Collapse.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -23,15 +25,15 @@ export async function getStaticPaths() {
 const { post, backlinks } = Astro.props;
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3);
-const { date, description } = post.data;
+const { date } = post.data;
 const title = post.data.title ?? date;
-const pageDescription = description ?? `${title} — Daniers.`;
+const pageDescription = `${title} — Daniers.`;
 ---
 
 <SiteLayout title={`${title} | Daniers`} description={pageDescription}>
   <PageHeader
     title={title}
-    description={description}
+    description={undefined}
     tags={[]}
     created={date}
     modified={null}

@@ -1,8 +1,11 @@
 ---
+// @file src/pages/index.astro
+// @description ME 首页；以结构化数据渲染个人介绍、写作入口和联系方式。
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Hr from '../components/Hr.astro';
 import { meMeta, meSections } from '../data/me';
+import mePortrait from '../assets/me-head/image.png';
 import '../styles/pages/me.css';
 
 ---
@@ -16,12 +19,13 @@ import '../styles/pages/me.css';
 
       <div class="me-section__content">
         {section.image && (
-          <img 
-          class="me-section__photo" 
-          width="200" 
-          height="200"
-          src={section.image} 
-          alt={section.title} 
+          <img
+            class="me-section__photo"
+            src={mePortrait.src}
+            width={mePortrait.width}
+            height={mePortrait.height}
+            loading="eager"
+            alt={section.title}
           />
         )}
 

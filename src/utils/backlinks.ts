@@ -1,3 +1,7 @@
+/**
+ * @file src/utils/backlinks.ts
+ * @description 反向链接工具；扫描站内 Markdown 链接并生成文章反向引用索引。
+ */
 import type { CollectionEntry } from 'astro:content';
 
 type ContentEntry =
@@ -66,7 +70,10 @@ export function createBacklinksIndex(entries: readonly ContentEntry[]) {
   }
 
   for (const source of entries) {
-    for (const match of source.body.matchAll(markdownLinkPattern)) {
+    const body = source.body;
+    if (!body) continue;
+
+    for (const match of body.matchAll(markdownLinkPattern)) {
       const targetHref = getContentTargetHref(match[2]);
 
       if (!targetHref || targetHref === getEntryHref(source) || !entryHrefs.has(targetHref)) {
@@ -80,7 +87,7 @@ export function createBacklinksIndex(entries: readonly ContentEntry[]) {
         backlinks.push({
           sourceTitle: source.data.title ?? source.data.date,
           sourceHref: getEntryHref(source),
-          context: getParagraph(source.body, matchIndex, match[0].length),
+          context: getParagraph(body, matchIndex, match[0].length),
         });
       }
     }

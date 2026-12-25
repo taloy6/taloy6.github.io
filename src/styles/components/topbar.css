@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/components/topbar.css
+ * @description 顶部导航样式；定义导航边框、主题按钮、悬停和移动端版式。
+ */
 .topbar {
   display: flex;
   justify-content: center;

@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/pages/library.css
+ * @description Library 页面专属样式；定义分类网格和内容归档版式。
+ */
 .library-index {
   margin-top: 2rem;
 }

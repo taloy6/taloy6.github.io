@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/global.css
+ * @description 全站基础样式；加载字体变量并设置 HTML、正文、主容内容框。
+ */
 @import './tokens.css';
 
 html, body {

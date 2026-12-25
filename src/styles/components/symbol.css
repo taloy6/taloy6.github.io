@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/components/symbol.css
+ * @description 符号组件基础样式；统一内联 SVG 尺寸、对齐和主题适配。
+ */
 .symbol {
   display: inline-block;
   flex: none;

@@ -1,3 +1,7 @@
+/**
+ * @file src/data/me.ts
+ * @description ME 页面数据；集中维护标题、个人介绍、联系方式和页面指标。
+ */
 type MeLink = {
   label: string;
   href: string;
@@ -32,7 +36,7 @@ export const meMeta = {
 export const meSections: MeSection[] = [
   {
     title: 'Personal',
-    image: '/images/me-head/image.png',
+    image: 'me-head.png',
     body: [
       'I am Daniers. This site is my public notebook ——',
       'a place to share my thoughts, ideas, and research notes on various topics,',

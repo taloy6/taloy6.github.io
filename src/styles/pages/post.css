@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/pages/post.css
+ * @description 文章详情页专属样式；定义正文版心、首字下沉、目录布局和代码排版。
+ */
 .post-content {
   max-width: 72ch;
   margin: 0 auto 2rem;
@@ -17,6 +21,8 @@
 
 .post-content p {
   margin: 0 0 1em;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .post-content > p:first-of-type::first-letter {

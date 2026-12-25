@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/pages/blog.css
+ * @description Blog 索引页专属样式；定义主题分组、年份横线和文章列表。
+ */
 .blog-year {
   margin-bottom: 2.5rem;
 }

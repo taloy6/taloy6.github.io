@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/components/hr.css
+ * @description 分隔线组件样式；按层级统一横线和装饰符号尺寸。
+ */
 .gw-hr {
   border: 0;
   width: 100%;

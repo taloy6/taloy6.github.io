@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/pages/me.css
+ * @description ME 首页专属样式；定义个人段落、头像、联系方式和写作链接。
+ */
 .me-section {
   margin: 2.5rem 0;
 }
@@ -18,10 +22,6 @@
 
 .me-section__content {
   display: flow-root;
-  /*
-  align-items: flex-start;
-  gap: 24px;
-  */
 }
 
 .me-section__photo {
@@ -29,6 +29,8 @@
   width: min(260px, 42%);
   height: auto;
   margin: 0 1.25rem 0.75rem 0;
+  filter: var(--GW-me-photo-filter);
+  transition: filter 180ms ease;
 }
 
 .me-section__body {
@@ -39,7 +41,7 @@
 }
 
 .me-link {
-  color: var(--GW-text-color);
+  color: var(--GW-body-color);
   text-decoration: underline;
   text-decoration-style: dotted;
   text-underline-offset: 0.15em;
@@ -53,5 +55,11 @@
   .me-section__photo {
     width: 38%;
     margin-right: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-section__photo {
+    transition: none;
   }
 }

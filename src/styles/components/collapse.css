@@ -1,3 +1,7 @@
+/*
+ * @file src/styles/components/collapse.css
+ * @description 折叠组件样式；定义摘要、展开内容、焦点和暗色适配。
+ */
 .collapse {
   margin: 0 0 1.5rem;
 }

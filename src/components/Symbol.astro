@@ -1,15 +1,10 @@
 ---
+// @file src/components/Symbol.astro
+// @description 符号组件；根据名称映射并渲染自托管 SVG 图标。
 import '../styles/components/symbol.css';
 
 type SymbolName =
-  | 'level-1'
-  | 'level-2'
-  | 'level-3'
-  | 'external-link'
-  | 'pdf'
-  | 'fold-open'
-  | 'fold-closed'
-  | 'astrism';
+  | 'level-1';
 
 interface Props {
   name: SymbolName;
@@ -21,13 +16,6 @@ const { name, size = '1em', class: className = '', label } = Astro.props;
 
 const map = {
   'level-1': 'level-1-asterisk.svg',
-  'level-2': 'level-2-florette.svg',
-  'level-3': 'level-3-dot.svg',
-  'external-link': 'external-link.svg',
-  'pdf': 'pdf.svg',
-  'fold-open': 'fold-open.svg',
-  'fold-closed': 'fold-closed.svg',
-  'astrism': 'astrism.svg',
 } satisfies Record<SymbolName, string>;
 ---
 

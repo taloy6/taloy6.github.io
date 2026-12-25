@@ -1,3 +1,7 @@
+/**
+ * @file src/content.config.ts
+ * @description 内容集合配置；定义 essays、notes、diary 的加载器与数据结构校验。
+ */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
