@@ -3,23 +3,30 @@
 // @description 全站页面外壳；统一设置文档头、主题初始化、导航、主内容和页脚。
 import Topbar from '../components/Topbar.astro';
 import Footer from '../components/Footer.astro';
+import type { Locale } from '../utils/locale';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description?: string;
-  lang?: string;
+  locale?: Locale;
+  alternateUrl?: string;
 }
 
 const {
   title,
   description = 'Personal notes, writing, and projects by Daniers.',
-  lang = 'en',
+  locale = 'en',
+  alternateUrl,
 } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const alternateHref = alternateUrl
+  ? new URL(alternateUrl, Astro.site ?? Astro.url)
+  : undefined;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={locale === 'zh' ? 'zh-Hans' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,10 +43,14 @@ const {
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    {alternateHref && (
+      <link rel="alternate" hreflang={locale === 'en' ? 'zh-Hans' : 'en'} href={alternateHref} />
+    )}
   </head>
   <body>
     <main>
-      <Topbar />
+      <Topbar locale={locale} alternateUrl={alternateUrl} />
       <slot />
     </main>
     <Footer />

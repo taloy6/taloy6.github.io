@@ -3,12 +3,30 @@
 // @description 顶部导航组件；渲染固定导航项和主题切换 Island。
 import { navigationItems } from '../data/navigation';
 import ThemeToggle from '../islands/ThemeToggle';
+import { en } from '../i18n/en';
+import { zh } from '../i18n/zh';
+import type { Locale } from '../utils/locale';
 import '../styles/components/topbar.css';
+
+interface Props {
+  locale: Locale;
+  alternateUrl?: string;
+}
+
+const { locale, alternateUrl } = Astro.props;
+const messages = locale === 'en' ? en : zh;
 ---
 
 <nav class="topbar" aria-label="Main navigation">
   {navigationItems.map((item) => (
-    <a href={item.href}>{item.label}</a>
+    <a href={locale === 'en' && item.key === 'blog' ? '/en/blog' : item.href}>
+      {messages.navigation[item.key]}
+    </a>
   ))}
   <ThemeToggle client:load />
+  {alternateUrl && (
+    <a class="language-switch" href={alternateUrl} lang={locale === 'en' ? 'zh-Hans' : 'en'}>
+      {messages.switchLanguage}
+    </a>
+  )}
 </nav>

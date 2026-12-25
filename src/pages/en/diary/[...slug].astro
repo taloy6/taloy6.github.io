@@ -1,0 +1,10 @@
+---
+// @file src/pages/en/diary/[...slug].astro
+// @description English diary detail route using the shared post template.
+import PostPage from '../../../components/PostPage.astro';
+import { getLocalizedContentPaths } from '../../../utils/content-page-paths';
+export async function getStaticPaths() {
+  return getLocalizedContentPaths('diary', 'en');
+}
+---
+<PostPage {...Astro.props} />

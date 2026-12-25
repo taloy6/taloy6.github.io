@@ -1,0 +1,10 @@
+---
+// @file src/pages/en/library/notes/[...slug].astro
+// @description English notes detail route using the shared post template.
+import PostPage from '../../../../components/PostPage.astro';
+import { getLocalizedContentPaths } from '../../../../utils/content-page-paths';
+export async function getStaticPaths() {
+  return getLocalizedContentPaths('notes', 'en');
+}
+---
+<PostPage {...Astro.props} />

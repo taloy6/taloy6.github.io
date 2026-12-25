@@ -1,72 +1,10 @@
 ---
 // @file src/pages/diary/[...slug].astro
-// @description 日记详情路由；依据 diary 内容集合动态生成单篇页面。
-import { getCollection, render } from 'astro:content';
-import Collapse from '../../components/Collapse.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import '../../styles/pages/post.css';
-import { createBacklinksIndex } from '../../utils/backlinks';
-
+// @description 默认中文日记详情路由；由共享 PostPage 模板渲染内容。
+import PostPage from '../../components/PostPage.astro';
+import { getLocalizedContentPaths } from '../../utils/content-page-paths';
 export async function getStaticPaths() {
-  const [essays, notes, diary] = await Promise.all([
-    getCollection('essays'),
-    getCollection('notes'),
-    getCollection('diary'),
-  ]);
-  const backlinksIndex = createBacklinksIndex([...essays, ...notes, ...diary]);
-
-  return diary.map((post) => ({
-    params: { slug: post.id },
-    props: { post, backlinks: backlinksIndex[`/diary/${post.id}`] ?? [] },
-  }));
+  return getLocalizedContentPaths('diary', 'zh');
 }
-
-const { post, backlinks } = Astro.props;
-const { Content, headings } = await render(post);
-const tocHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3);
-const { date } = post.data;
-const title = post.data.title ?? date;
-const pageDescription = `${title} — Daniers.`;
 ---
-
-<SiteLayout title={`${title} | Daniers`} description={pageDescription}>
-  <PageHeader
-    title={title}
-    description={undefined}
-    tags={[]}
-    created={date}
-    modified={null}
-    metrics={[]}
-  />
-
-  <article class="post-content">
-    {tocHeadings.length > 0 && (
-      <Collapse summary="Contents">
-        <nav aria-label="Table of contents">
-          <ol class="post-toc">
-            {tocHeadings.map((heading) => (
-              <li class:list={['post-toc-item', { 'post-toc-item--nested': heading.depth === 3 }]}>
-                <a href={`#${heading.slug}`}>{heading.text}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      </Collapse>
-    )}
-    <Content />
-    {backlinks.length > 0 && (
-      <Collapse summary={`Backlinks (${backlinks.length})`}>
-        <ul class="post-backlinks">
-          {backlinks.map((backlink) => (
-            <li>
-              <a href={backlink.sourceHref}>{backlink.sourceTitle}</a>
-              <p class="post-backlink-context">{backlink.context}</p>
-            </li>
-          ))}
-        </ul>
-      </Collapse>
-    )}
-    <p class="post-return"><a href="/new">Back to What's New</a></p>
-  </article>
-</SiteLayout>
+<PostPage {...Astro.props} />

@@ -1,0 +1,42 @@
+---
+// @file src/pages/en/blog/index.astro
+// @description English essay index grouped by topic.
+import { getCollection } from 'astro:content';
+import Hr from '../../../components/Hr.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { listingPageMetadata } from '../../../data/page-meta';
+import { getContentHref, getContentLocale } from '../../../utils/content-paths';
+import { groupEntriesByFirstPathSegment } from '../../../utils/content-groups';
+import { formatMonthDay } from '../../../utils/post-groups';
+import '../../../styles/pages/blog.css';
+
+const page = {
+  title: 'Essays',
+  description: 'Essays organized by topic.',
+  tags: ['Writing', 'Essays'],
+};
+const essays = (await getCollection('essays')).filter(
+  (essay) => getContentLocale(essay.id) === 'en',
+);
+const essaysByTopic = groupEntriesByFirstPathSegment(essays);
+---
+
+<SiteLayout title={page.title} description={page.description} locale="en">
+  <PageHeader {...page} {...listingPageMetadata} />
+  {essaysByTopic.map((group) => (
+    <section class="blog-group">
+      <h2 class="blog-group-title">{group.key}</h2>
+      <Hr level="year" />
+      <ul class="blog-index">
+        {group.entries.map((essay) => (
+          <li>
+            <span class="blog-star" aria-hidden="true">❃</span>
+            <a href={getContentHref('essays', essay.id)}>{essay.data.title}</a>
+            <span class="blog-date">({formatMonthDay(essay.data.date)})</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</SiteLayout>

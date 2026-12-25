@@ -12,9 +12,10 @@ type Heading = {
 
 type Props = {
   headings: Heading[];
+  label: string;
 };
 
-export default function PostTocIsland({ headings }: Props) {
+export default function PostTocIsland({ headings, label }: Props) {
   const mobileTocRef = useRef<HTMLDetailsElement>(null);
   const mobileTriggerRef = useRef<HTMLElement>(null);
   const progressRingRef = useRef<SVGCircleElement>(null);
@@ -260,7 +261,7 @@ export default function PostTocIsland({ headings }: Props) {
       <aside class="post-toc-sidebar">
         <nav class="post-toc-nav" aria-label="Article contents">
           <div class="post-toc-header">
-            <p class="post-toc-label">Contents</p>
+            <p class="post-toc-label">{label}</p>
             <output class="post-reading-progress" data-reading-progress aria-label="Reading progress">
               0.0%
             </output>
@@ -310,7 +311,7 @@ export default function PostTocIsland({ headings }: Props) {
         />
         <nav class="post-toc-mobile-panel" aria-label="Article contents">
           <div class="post-toc-header">
-            <p class="post-toc-label">Contents</p>
+            <p class="post-toc-label">{label}</p>
             <output class="post-reading-progress" data-reading-progress aria-label="Reading progress">
               0.0%
             </output>

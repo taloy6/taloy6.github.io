@@ -3,6 +3,7 @@
  * @description 反向链接工具；扫描站内 Markdown 链接并生成文章反向引用索引。
  */
 import type { CollectionEntry } from 'astro:content';
+import { getContentHref } from './content-paths';
 
 type ContentEntry =
   | CollectionEntry<'essays'>
@@ -18,28 +19,16 @@ export interface Backlink {
 const markdownLinkPattern = /\[([^\]]+)\]\(([^)\s]+)(?:\s+["'][^)]*["'])?\)/g;
 
 function getEntryHref(entry: ContentEntry) {
-  if (entry.collection === 'essays') {
-    return `/blog/${entry.id}`;
-  }
-
-  if (entry.collection === 'notes') {
-    return `/library/notes/${entry.id}`;
-  }
-
-  return `/diary/${entry.id}`;
+  return getContentHref(entry.collection, entry.id);
 }
 
 function getContentTargetHref(href: string) {
   const pathname = href.split(/[?#]/, 1)[0];
-  const isNote = pathname?.startsWith('/library/notes/');
-  const route = isNote ? 'library/notes' : pathname?.match(/^\/(blog|diary)\//)?.[1];
+  const match = pathname?.match(/^\/(?:(en)\/)?(blog|diary|library\/notes)\/(.+?)\/?$/);
+  if (!match) return undefined;
 
-  if (!route || !pathname) {
-    return undefined;
-  }
-
-  const id = pathname.slice(route.length + 2).replace(/\/+$/, '');
-  return `/${route}/${id}`;
+  const [, localePrefix, route, id] = match;
+  return `${localePrefix ? '/en' : ''}/${route}/${id}`;
 }
 
 function cleanContext(markdown: string) {

@@ -8,9 +8,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "check": "astro check",
+    "check": "astro check && node scripts/check-content.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "new:essay": "node scripts/new-post.mjs essay",
+    "new:note": "node scripts/new-post.mjs note",
+    "new:diary": "node scripts/new-post.mjs diary"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",

@@ -10,10 +10,13 @@
 | --- | --- | --- |
 | `/` | `src/pages/index.astro` | 个人介绍 |
 | `/blog` | `src/pages/blog.astro` | 随笔索引，按话题分组 |
-| `/blog/topic/slug` | `src/pages/blog/[...slug].astro` | 随笔详情 |
+| `/blog/topic/slug` | `src/pages/blog/[...slug].astro` | 中文随笔详情 |
+| `/en/blog` | `src/pages/en/blog/index.astro` | 英文随笔索引 |
+| `/en/blog/topic/slug` | `src/pages/en/blog/[...slug].astro` | 英文随笔详情 |
 | `/library` | `src/pages/library.astro` | Library 卡片与 essays、notes、diary 全部归档 |
-| `/library/notes/project/slug` | `src/pages/library/notes/[...slug].astro` | 笔记详情 |
-| `/diary/YYYY/MM-DD` | `src/pages/diary/[...slug].astro` | 日记详情 |
+| `/library/notes/project/slug` | `src/pages/library/notes/[...slug].astro` | 中文笔记详情 |
+| `/en/library/notes/project/slug` | `src/pages/en/library/notes/[...slug].astro` | 英文笔记详情 |
+| `/diary/YYYY/MM-DD` / `/en/diary/YYYY/MM-DD` | `src/pages/{en/}diary/[...slug].astro` | 对应语言的日记详情 |
 | `/new` | `src/pages/new.astro` | changelog、essays、diary，按日期分组 |
 | `/404.html` | `src/pages/404.astro` | 找不到页面时显示的返回入口 |
 
@@ -43,9 +46,9 @@ src/
 │   ├── Symbol.astro           # 可重复使用的符号图片
 │   └── Topbar.astro           # 顶部导航
 ├── content/
-│   ├── essays/topic/slug.md   # 按话题组织的随笔
-│   ├── notes/project/slug.md  # 按项目组织的笔记
-│   └── diary/YYYY/MM-DD.md    # 按日期组织的日记
+│   ├── essays/<lang>/<topic>/<slug>.md
+│   ├── notes/<lang>/<project>/<slug>.md
+│   └── diary/<lang>/YYYY/MM-DD.md
 ├── content.config.ts          # 内容集合 schema 与加载器
 ├── data/
 │   ├── me.ts                 # 首页元信息与介绍分区
@@ -57,13 +60,19 @@ src/
 │   └── SiteLayout.astro       # 共用 HTML 外壳、head、导航和主内容区
 ├── islands/                   # Preact 交互 Island（主题切换、文章目录）
 ├── pages/                     # Astro 文件路由
+├── i18n/                      # 中英文界面文案
 ├── styles/
 │   ├── components/            # 组件样式（含 collapse.css）
 │   ├── pages/                 # 页面专属样式
 │   ├── global.css             # 全站基础样式
 │   └── tokens.css             # 字体与可复用 CSS 变量
 └── utils/
+    ├── content-paths.ts       # locale、canonical content URL、译文 URL
+    ├── content-page-paths.ts  # 本地化详情页静态路径和反向链接
     └── post-groups.ts         # 文章排序、日期分组和日期显示
+scripts/
+├── new-post.mjs               # 创建 essays、notes、diary 的 Markdown 骨架
+└── check-content.mjs          # 检查内容路径、图片目录和译文标识
 public/
 ├── fonts/                     # 自托管字体
 ├── images/library/            # Library 页面使用的原创线描插画
@@ -80,7 +89,7 @@ public/
 
 ### 添加随笔和笔记
 
-随笔放在 `src/content/essays/topic/slug.md`，显示在 `/blog` 与 `/new`，详情路由为 `/blog/topic/slug`。笔记放在 `src/content/notes/project/slug.md`，索引显示在 `/library`，详情路由为 `/library/notes/project/slug`。Frontmatter 使用 `title`、带引号的 `date`（`YYYY-MM-DD`），并可选提供 `description` 和 `tags`：
+随笔放在 `src/content/essays/<lang>/<topic>/<slug>.md`，笔记放在 `src/content/notes/<lang>/<project>/<slug>.md`。语言目录为 `zh` 或 `en`；中文路由无语言前缀，英文路由使用 `/en/`。Frontmatter 使用 `title`、带引号的 `date`（`YYYY-MM-DD`），并可选提供 `description`、`tags` 和跨语言一致的 `translationKey`：
 
 ```md
 ---
@@ -94,11 +103,19 @@ tags:
 文章正文……
 ```
 
-文件路径的第一段决定列表分组，例如 `src/content/essays/tech/my-essay.md` 会生成 `/blog/tech/my-essay/`，并出现在按话题分组的 `/blog` 索引中；笔记同理按项目分组并归档到 Library。文章页的折叠目录会根据 Markdown 的二、三级标题自动生成。指向 `/blog/...`、`/library/notes/...` 或 `/diary/...` 的 Markdown 行内链接会在构建时生成反向链接及上下文。桌面端文章首段启用首字下沉，移动端自动关闭。集合 schema 定义在 `src/content.config.ts`。
+随笔示例路径 `src/content/essays/en/tech/my-essay.md` 会生成 `/en/blog/tech/my-essay/`，并出现在 `/en/blog` 索引中；中文随笔进入 `/blog`。笔记同理按项目分组并归档到 Library。文章页的折叠目录会根据 Markdown 的二、三级标题自动生成。站内文章链接会在构建时生成反向链接及上下文。桌面端文章首段启用首字下沉，移动端自动关闭。集合 schema 定义在 `src/content.config.ts`。
+
+使用脚手架创建内容：
+
+```sh
+npm run new:essay -- en technology my-essay
+npm run new:note -- zh project-name meeting-notes
+npm run new:diary -- zh 2026-12-23
+```
 
 ### 添加日记
 
-日记放在 `src/content/diary/YYYY/MM-DD.md`，`date` 必须与日期一致。`title` 可省略；省略时详情页标题使用日期。日记在 `/new` 按日期展示，在 `/library` 归档中按年份查阅；详情页路由为 `/diary/YYYY/MM-DD`。
+日记放在 `src/content/diary/<lang>/YYYY/MM-DD.md`，`date` 必须与日期一致。`title` 可省略；省略时详情页标题使用日期。日记在 `/new` 按日期展示，在 `/library` 归档中按年份查阅；中文详情页路由为 `/diary/YYYY/MM-DD`，英文使用 `/en/diary/YYYY/MM-DD`。
 
 ```md
 ---
@@ -108,7 +125,7 @@ date: "2026-12-23"
 当天的记录……
 ```
 
-`/new` 页面显示的更新仍在 `src/data/posts.ts` 的 `changelogPosts` 中维护，并按年份、月份分组。只有存在对应随笔详情页的更新才会显示为链接；详情页尚未创建时保留为普通文字，避免死链。新增随笔放在 `src/content/essays/topic/slug.md`，并将 `href` 设为 `/blog/topic/slug`。
+`/new` 页面显示的更新仍在 `src/data/posts.ts` 的 `changelogPosts` 中维护，并按年份、月份分组。只有存在对应随笔详情页的更新才会显示为链接；详情页尚未创建时保留为普通文字，避免死链。新增随笔按所属语言放入 `src/content/essays/<lang>/<topic>/<slug>.md`。
 
 ### 添加学习档案分类
 
@@ -154,8 +171,9 @@ import PageHeader from '../components/PageHeader.astro';
 ```sh
 npm ci
 npm run dev
+npm run check
 npm run build
 npm run preview
 ```
 
-`npm run build` 将静态站点输出到 `dist/`。GitHub Actions 工作流 `.github/workflows/deploy.yml` 在 `main` 分支有新提交时构建并发布 `dist/` 到 GitHub Pages，也支持手动触发。
+`npm run check` 执行 Astro 类型/组件检查及内容路径校验。`npm run build` 将静态站点输出到 `dist/`。GitHub Actions 工作流 `.github/workflows/deploy.yml` 在构建前执行检查，再发布 `dist/` 到 GitHub Pages，也支持手动触发。

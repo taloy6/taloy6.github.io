@@ -10,6 +10,7 @@ import { libraryCategories } from '../data/library';
 import '../styles/pages/library.css';
 import { formatMonthDay } from '../utils/post-groups';
 import { groupEntriesByFirstPathSegment } from '../utils/content-groups';
+import { getContentHref, type ContentCollection } from '../utils/content-paths';
 
 const page = {
   title: 'The Library',
@@ -25,28 +26,28 @@ const [essays, notes, diary] = await Promise.all([
 
 const toArchiveEntry = (
   entry: { id: string; data: { date: string; title?: string } },
-  hrefPrefix: string,
+  collection: ContentCollection,
 ) => ({
   id: entry.id,
   data: { date: entry.data.date },
   title: entry.data.title ?? entry.data.date,
-  href: `${hrefPrefix}/${entry.id}`,
+  href: getContentHref(collection, entry.id),
 });
 
 const archiveSections = [
   {
     title: 'ESSAYS',
-    groups: groupEntriesByFirstPathSegment(essays.map((entry) => toArchiveEntry(entry, '/blog'))),
+    groups: groupEntriesByFirstPathSegment(essays.map((entry) => toArchiveEntry(entry, 'essays'))),
   },
   {
     title: 'NOTES',
     groups: groupEntriesByFirstPathSegment(
-      notes.map((entry) => toArchiveEntry(entry, '/library/notes')),
+      notes.map((entry) => toArchiveEntry(entry, 'notes')),
     ),
   },
   {
     title: 'DIARY',
-    groups: groupEntriesByFirstPathSegment(diary.map((entry) => toArchiveEntry(entry, '/diary'))),
+    groups: groupEntriesByFirstPathSegment(diary.map((entry) => toArchiveEntry(entry, 'diary'))),
   },
 ];
 const activePageCount = essays.length + notes.length + diary.length;

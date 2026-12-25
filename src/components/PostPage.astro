@@ -1,0 +1,83 @@
+---
+// @file src/components/PostPage.astro
+// @description Shared localized detail-page template for essays, notes, and diary entries.
+import { render } from 'astro:content';
+import Collapse from './Collapse.astro';
+import PageHeader from './PageHeader.astro';
+import PostToc from './PostToc.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { en } from '../i18n/en';
+import { zh } from '../i18n/zh';
+import type { ContentEntry } from '../utils/content-paths';
+import type { Locale } from '../utils/locale';
+import type { Backlink } from '../utils/backlinks';
+import '../styles/pages/post.css';
+
+interface Props {
+  post: ContentEntry;
+  locale: Locale;
+  backlinks: Backlink[];
+  alternateUrl?: string;
+}
+
+const { post, locale, backlinks, alternateUrl } = Astro.props;
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3);
+const { date, description, tags } = post.data;
+const title = post.data.title ?? date;
+const messages = locale === 'en' ? en : zh;
+const pageDescription = description ?? `${title} — Daniers.`;
+const backHref =
+  post.collection === 'essays'
+    ? locale === 'en'
+      ? '/en/blog'
+      : '/blog'
+    : post.collection === 'diary'
+      ? '/new'
+      : '/library';
+const backLabel =
+  post.collection === 'essays'
+    ? messages.backToEssays
+    : post.collection === 'diary'
+      ? messages.backToDiary
+      : messages.backToNotes;
+---
+
+<SiteLayout
+  title={`${title} | Daniers`}
+  description={pageDescription}
+  locale={locale}
+  alternateUrl={alternateUrl}
+>
+  <PageHeader
+    title={title}
+    description={description}
+    tags={tags ?? []}
+    created={date}
+    modified={null}
+    metrics={[]}
+  />
+
+  <div
+    class:list={['post-layout', { 'post-layout--with-toc': tocHeadings.length > 0 }]}
+    data-post-layout
+  >
+    {tocHeadings.length > 0 && <PostToc headings={tocHeadings} label={messages.contents} />}
+    <article class="post-content" data-post-content>
+      <Content />
+      {backlinks.length > 0 && (
+        <Collapse summary={`${messages.backlinks} (${backlinks.length})`}>
+          <ul class="post-backlinks">
+            {backlinks.map((backlink) => (
+              <li>
+                <a href={backlink.sourceHref}>{backlink.sourceTitle}</a>
+                <p class="post-backlink-context">{backlink.context}</p>
+              </li>
+            ))}
+          </ul>
+        </Collapse>
+      )}
+      <p class="post-return"><a href={backHref}>{backLabel}</a></p>
+    </article>
+  </div>
+</SiteLayout>

@@ -9,6 +9,7 @@ import { listingPageMetadata } from '../data/page-meta';
 import '../styles/pages/blog.css';
 import { formatMonthDay } from '../utils/post-groups';
 import { groupEntriesByFirstPathSegment } from '../utils/content-groups';
+import { getContentHref, getContentLocale } from '../utils/content-paths';
 
 const page = {
   title: 'Essays',
@@ -16,10 +17,13 @@ const page = {
   tags: ['Writing', 'Essays'],
 };
 
-const essaysByTopic = groupEntriesByFirstPathSegment(await getCollection('essays'));
+const essays = (await getCollection('essays')).filter(
+  (essay) => getContentLocale(essay.id) === 'zh',
+);
+const essaysByTopic = groupEntriesByFirstPathSegment(essays);
 ---
 
-<SiteLayout title={page.title} description={page.description}>
+<SiteLayout title={page.title} description={page.description} locale="zh">
   <PageHeader {...page} {...listingPageMetadata} />
 
   {essaysByTopic.map((group) => (
@@ -30,7 +34,7 @@ const essaysByTopic = groupEntriesByFirstPathSegment(await getCollection('essays
         {group.entries.map((essay) => (
           <li>
             <span class="blog-star" aria-hidden="true">❃</span>
-            <a href={`/blog/${essay.id}`}>{essay.data.title}</a>
+            <a href={getContentHref('essays', essay.id)}>{essay.data.title}</a>
             <span class="blog-date">({formatMonthDay(essay.data.date)})</span>
           </li>
         ))}

@@ -1,65 +1,10 @@
 ---
 // @file src/pages/blog/[...slug].astro
-// @description 文章详情路由；渲染正文、目录、反向链接、标题和返回入口。
-import { getCollection, render } from 'astro:content';
-import Collapse from '../../components/Collapse.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import PostToc from '../../components/PostToc.astro';
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import '../../styles/pages/post.css';
-import { createBacklinksIndex } from '../../utils/backlinks';
-
+// @description 默认中文随笔详情路由；由共享 PostPage 模板渲染内容。
+import PostPage from '../../components/PostPage.astro';
+import { getLocalizedContentPaths } from '../../utils/content-page-paths';
 export async function getStaticPaths() {
-  const [essays, notes, diary] = await Promise.all([
-    getCollection('essays'),
-    getCollection('notes'),
-    getCollection('diary'),
-  ]);
-  const backlinksIndex = createBacklinksIndex([...essays, ...notes, ...diary]);
-
-  return essays.map((post) => ({
-    params: { slug: post.id },
-    props: { post, backlinks: backlinksIndex[`/blog/${post.id}`] ?? [] },
-  }));
+  return getLocalizedContentPaths('essays', 'zh');
 }
-
-const { post, backlinks } = Astro.props;
-const { Content, headings } = await render(post);
-const tocHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3);
-const { title, date, description, tags } = post.data;
-const pageDescription = description ?? `${title} — Daniers.`;
 ---
-
-<SiteLayout title={`${title} | Daniers`} description={pageDescription}>
-  <PageHeader
-    title={title}
-    description={description}
-    tags={tags ?? []}
-    created={date}
-    modified={null}
-    metrics={[]}
-  />
-
-  <div
-    class:list={['post-layout', { 'post-layout--with-toc': tocHeadings.length > 0 }]}
-    data-post-layout
-  >
-    {tocHeadings.length > 0 && <PostToc headings={tocHeadings} />}
-    <article class="post-content" data-post-content>
-      <Content />
-      {backlinks.length > 0 && (
-        <Collapse summary={`Backlinks (${backlinks.length})`}>
-          <ul class="post-backlinks">
-            {backlinks.map((backlink) => (
-              <li>
-                <a href={backlink.sourceHref}>{backlink.sourceTitle}</a>
-                <p class="post-backlink-context">{backlink.context}</p>
-              </li>
-            ))}
-          </ul>
-        </Collapse>
-      )}
-      <p class="post-return"><a href="/blog">Back to Essays</a></p>
-    </article>
-  </div>
-</SiteLayout>
+<PostPage {...Astro.props} />

@@ -9,6 +9,7 @@ import Hr from '../components/Hr.astro';
 import { listingPageMetadata } from '../data/page-meta';
 import { changelogPosts, type Post } from '../data/posts';
 import { groupPostsByMonth } from '../utils/post-groups';
+import { getContentHref } from '../utils/content-paths';
 import '../styles/pages/new.css';
 
 const page = {
@@ -22,20 +23,20 @@ const [essays, diary] = await Promise.all([
   getCollection('diary'),
 ]);
 
-const availableEssayHrefs = new Set(essays.map((post) => `/blog/${post.id}`));
+const availableEssayHrefs = new Set(essays.map((post) => getContentHref('essays', post.id)));
 
 const entries: (Post & { kind: string })[] = [
   ...changelogPosts.map((post) => ({ ...post, kind: 'UPDATE' })),
   ...essays.map((post) => ({
     title: post.data.title,
     date: post.data.date,
-    href: `/blog/${post.id}`,
+    href: getContentHref('essays', post.id),
     kind: 'ESSAY',
   })),
   ...diary.map((post) => ({
     title: post.data.title ?? post.data.date,
     date: post.data.date,
-    href: `/diary/${post.id}`,
+    href: getContentHref('diary', post.id),
     kind: 'DIARY',
   })),
 ];
